@@ -1,4 +1,4 @@
-## Unreleased
+## 1.0.32
 
 ### Changed
 - Wraps iOS SDK 1.0.94 and Android SDK 1.0.66: surveys and in-app messages take their chrome (option borders, the
