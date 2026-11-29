@@ -1,5 +1,11 @@
 ## Unreleased
 
+### Changed
+- Wraps iOS SDK 1.0.94 and Android SDK 1.0.66: surveys and in-app messages take their chrome (option borders, the
+  selected state, the progress track, a 52pt button and a 44pt close target) from their own colours. New survey theme
+  keys and message content keys are listed on the [Surveys](https://docs.appdna.ai/sdks/flutter/surveys) and
+  [In-app messages](https://docs.appdna.ai/sdks/flutter/in-app-messages) pages. No API change.
+
 ## 1.0.31
 
 ### Fixed
