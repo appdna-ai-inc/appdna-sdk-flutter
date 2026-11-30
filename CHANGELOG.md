@@ -7,6 +7,11 @@
   [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall), [In-app messages](https://docs.appdna.ai/sdks/flutter/in-app-messages)
   and [Surveys](https://docs.appdna.ai/sdks/flutter/surveys).
 
+### Fixed
+- From the native SDKs this release wraps: a modal or fullscreen in-app message taller than the screen scrolls its
+  copy and keeps its buttons pinned and tappable at the foot, instead of pushing the CTA off screen. No API change.
+  See [In-app messages](https://docs.appdna.ai/sdks/flutter/in-app-messages#long-content).
+
 ## 1.0.32
 
 ### Added
