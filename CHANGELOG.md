@@ -2,6 +2,7 @@
 
 ### Added
 - An in-app message's close control can sit top-left (`content.close_button_position: leading`). See [In-app messages](https://docs.appdna.ai/sdks/flutter/in-app-messages#close-button-corner).
+- From the native SDKs this release wraps: survey info text, a `multi_choice` selection limit with its counter, and a header bar (#2557). No Dart API change. See [Surveys](https://docs.appdna.ai/sdks/flutter/surveys#info-text-selection-limits-and-a-header-bar).
 - From the native SDKs this release wraps: a comparison table content block for onboarding and messages. No API
   change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding#comparison-table-block).
 - From the native SDKs this release wraps: a paywall FAQ section (questions that expand to their answers). No API
