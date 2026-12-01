@@ -861,6 +861,11 @@ public class AppdnaPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
         let args = call.arguments as? [String: Any] ?? [:]
 
         switch call.method {
+        case "setPurchaseControllerEnabled":
+            // SPEC-557 — a Dart purchase controller was set or removed.
+            let enabled = args["enabled"] as? Bool ?? false
+            AppDNA.billing.setPurchaseController(enabled ? FlutterPurchaseController(invoker: { [weak self] in self?.syncInvoker }) : nil)
+            result(nil)
         case "purchase":
             let productId = args["productId"] as! String
             // `offerToken` is an Android (Play Billing base-plan/offer) concept.
