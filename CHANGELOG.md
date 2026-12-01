@@ -1,6 +1,9 @@
 ## Unreleased
 
 ### Added
+- From the native SDKs this release wraps: a full-width plan badge strip, a grouped plan list and an edge-to-edge
+  paywall image. Configured in the console; no API change. See
+  [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall#full-width-plan-badge-grouped-plan-list-and-edge-to-edge-image).
 - From the native SDKs this release wraps: a comparison table content block for onboarding and messages. No API
   change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding#comparison-table-block).
 - From the native SDKs this release wraps: a paywall FAQ section (questions that expand to their answers). No API
@@ -27,6 +30,8 @@
   and [Surveys](https://docs.appdna.ai/sdks/flutter/surveys).
 
 ### Fixed
+- From the native SDKs this release wraps: the paywall close button no longer covers a first section that is not a
+  header or a hero image. No API change.
 - From the native SDKs this release wraps: a modal or fullscreen in-app message taller than the screen scrolls its
   copy and keeps its buttons pinned and tappable at the foot, instead of pushing the CTA off screen. No API change.
   See [In-app messages](https://docs.appdna.ai/sdks/flutter/in-app-messages#long-content).
