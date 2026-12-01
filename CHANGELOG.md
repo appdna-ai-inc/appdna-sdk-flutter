@@ -10,6 +10,10 @@
   [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall), [In-app messages](https://docs.appdna.ai/sdks/flutter/in-app-messages)
   and [Surveys](https://docs.appdna.ai/sdks/flutter/surveys).
 
+### Fixed
+- From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
+  instead of a near-white card under light text). No API change.
+
 ## 1.0.32
 
 ### Added
