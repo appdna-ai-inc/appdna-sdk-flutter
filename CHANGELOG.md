@@ -9,6 +9,9 @@
   (`field_config.item_card_color` & co) and take `line_width`; unset keeps the dots-and-line timeline. No API change.
 - From the native SDKs: an onboarding `carousel` block takes `field_config.peek` (the next page shown at the trailing
   edge), `spacing` and `show_indicators: false`; unset keeps one full-width page with dots. No API change.
+- From the native SDKs: an onboarding `row` with a fill, border or blur takes `field_config.row_padding` (0-48) for
+  its inner inset; set, the children are clipped to its corners so a filled child runs flush to the card's edge
+  (unset keeps 12 inside a border, else 0). No API change.
 - From the native SDKs: an onboarding select's round radio takes `field_config.radio_size` (diameter, default 22) and
   `field_config.radio_stroke_width` (default 2), drawn in `radio_border_color` once either is set (unset keeps today's
   radio). No API change.
