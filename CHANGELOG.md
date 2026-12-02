@@ -13,6 +13,8 @@
   and [Surveys](https://docs.appdna.ai/sdks/flutter/surveys).
 
 ### Fixed
+- From the native SDKs this release wraps: unstyled placeholders, loading-checklist rows and survey / message captions
+  meet a 4.5:1 contrast. No API change.
 - From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
   instead of a near-white card under light text). No API change.
 
