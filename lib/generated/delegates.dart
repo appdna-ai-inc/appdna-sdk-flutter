@@ -31,7 +31,7 @@ abstract class AppDNAOnboardingDelegate {
   void onPermissionResult(String flowId, String stepId, String permissionType, bool granted) {}
 }
 
-/// 13 paywall lifecycle methods incl. purchase, restore lifecycle (started/completed/failed), post-purchase deep-link/next-step.
+/// 14 paywall lifecycle methods incl. purchase, Back, restore lifecycle (started/completed/failed), post-purchase deep-link/next-step.
 abstract class AppDNAPaywallDelegate {
   void onPaywallPresented(String paywallId) {}
 
@@ -51,6 +51,9 @@ abstract class AppDNAPaywallDelegate {
   void onPaywallRestoreFailed(String paywallId, Object error) {}
 
   void onPaywallDismissed(String paywallId) {}
+
+  /// The user tapped the paywall's Back button (`dismiss.back`), not its close. Fires before onPaywallDismissed. Inside an onboarding flow the user returns to the step that opened the paywall; shown on its own, the paywall closes.
+  void onPaywallBack(String paywallId) {}
 
   /// Validate a user-entered promo code. Return true to accept, false to reject. Routed via sync_callbacks; defaults to reject on no-delegate/timeout.
   Future<bool> onPromoCodeSubmit(String paywallId, String code) async => false;

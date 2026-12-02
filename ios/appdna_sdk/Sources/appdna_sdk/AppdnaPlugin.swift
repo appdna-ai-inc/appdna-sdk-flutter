@@ -1509,6 +1509,10 @@ private class PaywallDelegateForwarder: NSObject, AppDNAPaywallDelegate, Flutter
         sendEvent(sink, type: "onPaywallDismissed", args: ["paywallId": paywallId])
     }
 
+    func onPaywallBack(paywallId: String) {
+        sendEvent(sink, type: "onPaywallBack", args: ["paywallId": paywallId])
+    }
+
     func onPromoCodeSubmit(paywallId: String, code: String, completion: @escaping (Bool) -> Void) {
         // Route the promo-code validation through the
         // sync_callbacks channel and feed the host's Bool decision back into the

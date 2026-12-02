@@ -1086,6 +1086,9 @@ class AppDNAPaywallModule {
       case 'onPaywallDismissed':
         d.onPaywallDismissed(args['paywallId'] as String? ?? '');
         break;
+      case 'onPaywallBack':
+        d.onPaywallBack(args['paywallId'] as String? ?? '');
+        break;
       // Post-purchase observe hooks.
       case 'onPostPurchaseDeepLink':
         d.onPostPurchaseDeepLink(

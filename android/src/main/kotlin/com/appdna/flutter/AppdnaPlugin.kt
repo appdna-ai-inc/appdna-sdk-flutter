@@ -1837,6 +1837,10 @@ class AppdnaPlugin internal constructor(
             emit(paywallEventSink, "onPaywallDismissed", mapOf("paywallId" to paywallId))
         }
 
+        override fun onPaywallBack(paywallId: String) {
+            emit(paywallEventSink, "onPaywallBack", mapOf("paywallId" to paywallId))
+        }
+
         override fun onPostPurchaseDeepLink(paywallId: String, url: String) {
             emit(
                 paywallEventSink,
