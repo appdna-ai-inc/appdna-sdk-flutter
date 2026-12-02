@@ -7,6 +7,8 @@
   `month_label_font_size`, `month_label_font_weight` and `month_label_chevron` in `field_config`; unset keeps today's look. No API change.
 - From the native SDKs: a grid onboarding `input_select` tile takes `field_config.grid_cell_vertical_alignment`
   (`top`, `center`, `bottom`); unset is `center` on both platforms (Android used to pin the content to the top). No API change.
+- From the native SDKs: an onboarding step takes `progress_override` (0-1): the continuous progress bar is drawn that
+  full on the step instead of by the step count; unset keeps the count. No API change.
 - From the native SDKs: an onboarding `button` takes `field_config.button_underline: true`, which underlines its label
   (never its icon) on every variant, a link-style "Log in"; unset keeps today's look. No API change.
 - From the native SDKs: any onboarding block takes `field_config.rotation`, and a `stack` child takes
