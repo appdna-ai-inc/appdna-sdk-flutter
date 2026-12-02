@@ -862,7 +862,7 @@ public class AppdnaPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
 
         switch call.method {
         case "setPurchaseControllerEnabled":
-            // SPEC-557 — a Dart purchase controller was set or removed.
+            // a Dart purchase controller was set or removed.
             let enabled = args["enabled"] as? Bool ?? false
             AppDNA.billing.setPurchaseController(enabled ? FlutterPurchaseController(invoker: { [weak self] in self?.syncInvoker }) : nil)
             result(nil)

@@ -82,7 +82,7 @@ class ProductInfo {
   }
 }
 
-/// SPEC-557 — where a controller purchase came from. [paywallId] is null for a
+/// where a controller purchase came from. [paywallId] is null for a
 /// direct `purchase()`.
 class AppDNAPurchaseContext {
   final String? paywallId;
@@ -139,7 +139,7 @@ class AppDNARestoreOutcome {
       };
 }
 
-/// SPEC-557 — your purchase layer (RevenueCat, Adapty, …), as AppDNA sees it.
+/// your purchase layer (RevenueCat, Adapty, …), as AppDNA sees it.
 ///
 /// Under `billingProvider` `revenueCat` / `adapty`, an AppDNA paywall plan tap
 /// calls [purchase] and its restore button calls [restorePurchases]; the native
@@ -241,7 +241,7 @@ class AppDNABilling {
 
   static AppDNAPurchaseController? _purchaseController;
 
-  /// SPEC-557 — buy and restore through your own purchase layer. Pass `null`
+  /// buy and restore through your own purchase layer. Pass `null`
   /// to remove it. Facade only: native calls it over the sync-callback channel.
   Future<void> setPurchaseController(
       AppDNAPurchaseController? controller) async {

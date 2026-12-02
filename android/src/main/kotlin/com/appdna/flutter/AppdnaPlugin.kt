@@ -1239,7 +1239,7 @@ class AppdnaPlugin internal constructor(
     /** The `com.appdna.sdk/billing` channel. `internal` so the JVM billing test drives it directly. */
     internal fun handleBilling(call: MethodCall, result: Result) {
         when (call.method) {
-            // SPEC-557 — a Dart purchase controller was set or removed.
+            // a Dart purchase controller was set or removed.
             "setPurchaseControllerEnabled" -> {
                 val enabled = call.argument<Boolean>("enabled") ?: false
                 AppDNA.billing.setPurchaseController(
