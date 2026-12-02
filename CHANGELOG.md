@@ -17,6 +17,8 @@
   radio). No API change.
 - From the native SDKs: an onboarding stacked select takes `field_config.option_indicator_gap` (points, 0-40), the
   space between the radio or checkbox and the rest of its row; unset keeps the row's spacing. No API change.
+- From the native SDKs: an onboarding `agreement` takes `field_config.checkbox_corner_radius` (points, 0-11; unset 6)
+  and `field_config.agreement_font_size` (points, 10-24) for its consent text; unset keeps today's look. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or
   `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
   the months in full (unset keeps the locale's order and the short names). No API change.
