@@ -3,6 +3,8 @@
 // Generator: scripts/sdk-codegen/emit-delegates.ts
 // Regenerate: pnpm sdk-codegen
 
+import 'dart:async';
+
 /// Onboarding flow lifecycle observer + async return-value hooks (routed via the sync_callbacks channel on Flutter/RN; hand-written natively on iOS and Android).
 abstract class AppDNAOnboardingDelegate {
   void onOnboardingStarted(String flowId) {}
@@ -91,7 +93,7 @@ abstract class AppDNAInAppMessageDelegate {
   void onMessageDismissed(String messageId) {}
 
   /// Veto. Return false to suppress display.
-  bool shouldShowMessage(String messageId) => true;
+  FutureOr<bool> shouldShowMessage(String messageId) => true;
 }
 
 /// Push notification lifecycle.
@@ -121,7 +123,7 @@ abstract class AppDNABillingDelegate {
 /// Deep link receiver with optional veto.
 abstract class AppDNADeepLinkDelegate {
   /// Veto. Return false to suppress deep-link processing (e.g. defer until login).
-  bool shouldOpen(String url, Map<String, dynamic> params) => true;
+  FutureOr<bool> shouldOpen(String url, Map<String, dynamic> params) => true;
 
   void onDeepLinkReceived(String url, Map<String, dynamic> params) {}
 }
@@ -135,7 +137,7 @@ abstract class AppDNAScreenDelegate {
   void onFlowCompleted(String flowId, Map<String, dynamic> result) {}
 
   /// Veto. Return false to intercept the action and prevent default handling.
-  bool onScreenAction(String screenId, Map<String, dynamic> action) => true;
+  FutureOr<bool> onScreenAction(String screenId, Map<String, dynamic> action) => true;
 }
 
 /// SDK-wide observer: backend-driven lock state (idle <-> locked, once per transition), config-decode problems, and every analytics event the SDK tracks. Hosts use the lock pair to surface a custom "service unavailable" banner and trigger a one-shot event-queue retry on unlock, and `onEventTracked` to forward AppDNA analytics into their own pipeline.

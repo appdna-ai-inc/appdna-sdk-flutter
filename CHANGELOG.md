@@ -1,10 +1,17 @@
 ## Unreleased
 
 ### Fixed
+- A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
+  The native SDK now holds it and delivers it when you call `AppDNA.deepLinks.setDelegate`. The `shouldOpen` veto is registered first, so the held link goes through it.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- `shouldOpen`, `shouldShowMessage` and `onScreenAction` return `FutureOr<bool>`: a host can answer later (await a
+  sign-in check) instead of only synchronously, as on React Native. An override that returns `bool` keeps compiling.
+- From the native SDKs: links to screens in your own app go to `AppDNA.deepLinks.setDelegate`'s `onDeepLinkReceived`
+  from every surface (push, in-app message, onboarding, paywall, AppDNA screen), with `appdna_source` in `params`; with
+  no delegate the system opens them. See [Deep links](https://docs.appdna.ai/sdks/flutter/deep-links#opening-screens-in-your-app).
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
   Android draws behind the status bar on a photo or dark step, so the background reaches the top edge as on iOS.
   Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
