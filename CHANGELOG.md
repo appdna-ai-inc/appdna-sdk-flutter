@@ -24,6 +24,8 @@
   iOS. No API change.
 - From the native SDKs: an onboarding `rating`'s stars and label line up on the side its `horizontal_align` names,
   inside the block too (they were always centred within it); unset keeps them centred. No API change.
+- From the native SDKs: an onboarding select's unselected disc (`radio_unselected_fill_color`) takes `radio_size`
+  when it is set, matching the selected ring (it was a fixed 22); unset keeps 22. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or
   `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
   the months in full (unset keeps the locale's order and the short names). No API change.
