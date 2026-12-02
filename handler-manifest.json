@@ -420,6 +420,11 @@
           "method": "refreshEntitlementCache",
           "ios": true,
           "android": true
+        },
+        {
+          "method": "setPurchaseControllerEnabled",
+          "ios": true,
+          "android": true
         }
       ]
     },
