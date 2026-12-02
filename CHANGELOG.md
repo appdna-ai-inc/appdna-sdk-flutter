@@ -28,6 +28,9 @@
   when it is set, matching the selected ring (it was a fixed 22); unset keeps 22. No API change.
 - From the native SDKs: an onboarding step takes `content_on_nav_row: true`, starting its content at the top of the
   chrome rows (drawn over it), so a title can sit beside the back chevron; unset keeps it below. No API change.
+- From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_row_height` (24-60) and
+  `field_config.wheel_row_angle` (0-30 degrees per row), bending the rows round a drum; unset keeps the flat wheel.
+  No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or
   `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
   the months in full (unset keeps the locale's order and the short names). No API change.
