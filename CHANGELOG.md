@@ -1,6 +1,8 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a child of an onboarding `stack` takes `field_config.stack_align` (one of nine places), which
+  wins over the stack's alignment for that child; unset keeps it. No API change.
 - From the native SDKs: an onboarding `timeline` block can draw its items as cards joined by the connector
   (`field_config.item_card_color` & co) and take `line_width`; unset keeps the dots-and-line timeline. No API change.
 - From the native SDKs: an onboarding `carousel` block takes `field_config.peek` (the next page shown at the trailing
