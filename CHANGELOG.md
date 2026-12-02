@@ -9,6 +9,9 @@
   (`field_config.item_card_color` & co) and take `line_width`; unset keeps the dots-and-line timeline. No API change.
 - From the native SDKs: an onboarding `carousel` block takes `field_config.peek` (the next page shown at the trailing
   edge), `spacing` and `show_indicators: false`; unset keeps one full-width page with dots. No API change.
+- From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or
+  `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
+  the months in full (unset keeps the locale's order and the short names). No API change.
 - From the native SDKs: an onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no
   show / hide toggle (unset keeps it). No API change.
 - From the native SDKs: an onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←`
