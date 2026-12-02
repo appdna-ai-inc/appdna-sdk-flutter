@@ -1,6 +1,8 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: any onboarding block takes `field_config.rotation`, and a `stack` child takes
+  `stack_offset_x` / `stack_offset_y` (a nudge that may reach past the stack's edge); unset keeps today's look. No API change.
 - From the native SDKs: a child of an onboarding `stack` takes `field_config.stack_align` (one of nine places), which
   wins over the stack's alignment for that child; unset keeps it. No API change.
 - From the native SDKs: an onboarding `timeline` block can draw its items as cards joined by the connector
