@@ -5,6 +5,7 @@
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- The native SDKs draw a `chart` with `chart_type: "stacked_pair"` (a before / after pair of stacked-bar panels); nothing to call from this package.
 - From the native SDKs this release wraps: an onboarding flow's `settings.status_bar_scrim: false` turns off the shade
   Android draws behind the status bar on a photo or dark step, so the background reaches the top edge as on iOS.
   Configured in the console; no API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
