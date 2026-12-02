@@ -133,7 +133,7 @@ class AppDNA {
         return deepLinks._delegate?.shouldOpen(s('url'), m('params')) ?? true;
       // Promo-code veto — completion-based natively. Default REJECT (false)
       // when no delegate is registered (native also rejects on timeout).
-      // SPEC-557 — native asks the host's purchase controller to buy / restore.
+      // native asks the host's purchase controller to buy / restore.
       case 'purchaseControllerPurchase':
         return await AppDNABilling.handlePurchaseControllerPurchase(args);
       case 'purchaseControllerRestore':

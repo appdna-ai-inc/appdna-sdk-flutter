@@ -7,7 +7,7 @@ import ai.appdna.sdk.billing.AppDNAPurchaseOutcome
 import ai.appdna.sdk.billing.AppDNARestoreOutcome
 
 /**
- * SPEC-557 — the native half of a Dart purchase controller. Thin by design (ADR-001): it forwards the
+ * the native half of a Dart purchase controller. Thin by design (ADR-001): it forwards the
  * native SDK's purchase / restore request to Dart over the sync-callback channel and decodes Dart's
  * answer into the native outcome. Every decision (events, paywall routing) stays in the native SDK.
  * The Dart provider plugin (purchases_flutter / adapty_flutter) finds the current Activity itself.
