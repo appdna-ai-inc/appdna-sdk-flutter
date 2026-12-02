@@ -34,6 +34,9 @@
   control; unset keeps today's size. No API change.
 - From the native SDKs: paywall plan cards and `grouped_list` rows take `radio_style` (`dot`), `radio_unselected_style`
   (`filled`) and `radio_size` for the selection indicator; unset keeps today's circle. No API change.
+- From the native SDKs: onboarding `rich_text`, a `heading` with a colour run and an `agreement` take
+  `field_config.link_underline: false` to draw their links with no underline, and a paywall `legal` section takes
+  `link_underline: false` the same way (unset keeps the underline). No API change.
 - From the native SDKs: an onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no
   show / hide toggle (unset keeps it). No API change.
 - From the native SDKs: an onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←`
