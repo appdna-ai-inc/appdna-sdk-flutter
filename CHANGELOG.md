@@ -15,6 +15,8 @@
 - From the native SDKs: an onboarding select's round radio takes `field_config.radio_size` (diameter, default 22) and
   `field_config.radio_stroke_width` (default 2), drawn in `radio_border_color` once either is set (unset keeps today's
   radio). No API change.
+- From the native SDKs: an onboarding stacked select takes `field_config.option_indicator_gap` (points, 0-40), the
+  space between the radio or checkbox and the rest of its row; unset keeps the row's spacing. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or
   `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
   the months in full (unset keeps the locale's order and the short names). No API change.
