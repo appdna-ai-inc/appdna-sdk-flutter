@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a paywall `features` section's columns and row gap (`feature_columns`, `feature_gap`) now draw on Android as on iOS. No API change.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
