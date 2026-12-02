@@ -18,6 +18,7 @@
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_column_order` (`dmy`, `mdy` or
   `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
   the months in full (unset keeps the locale's order and the short names). No API change.
+- From the native SDKs: a paywall `text_link` dismiss and an extra button take a font weight (`dismiss.font_weight`, `extra_buttons[].font_weight`). No API change.
 - From the native SDKs: a paywall CTA button can draw a chunky "3D" bottom edge (`border_bottom_width`, `border_bottom_color` on the `cta` section). No API change.
 - From the native SDKs: a paywall CTA's second line can sit under the button, outside it (`cta_subtitle_position: "below"`). No API change.
 - From the native SDKs: an onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no
