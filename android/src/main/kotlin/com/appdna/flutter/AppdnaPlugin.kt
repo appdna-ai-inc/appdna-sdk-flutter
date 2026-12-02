@@ -1239,6 +1239,14 @@ class AppdnaPlugin internal constructor(
     /** The `com.appdna.sdk/billing` channel. `internal` so the JVM billing test drives it directly. */
     internal fun handleBilling(call: MethodCall, result: Result) {
         when (call.method) {
+            // a Dart purchase controller was set or removed.
+            "setPurchaseControllerEnabled" -> {
+                val enabled = call.argument<Boolean>("enabled") ?: false
+                AppDNA.billing.setPurchaseController(
+                    if (enabled) FlutterPurchaseController { method, args, timeoutMs -> invokeDart(method, args, timeoutMs) } else null,
+                )
+                result.success(null)
+            }
             "purchase" -> {
                 val productId = call.argument<String>("productId")!!
                 val offerToken = call.argument<String>("offerToken")

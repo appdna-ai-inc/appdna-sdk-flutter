@@ -82,6 +82,75 @@ class ProductInfo {
   }
 }
 
+/// where a controller purchase came from. [paywallId] is null for a
+/// direct `purchase()`.
+class AppDNAPurchaseContext {
+  final String? paywallId;
+  const AppDNAPurchaseContext({this.paywallId});
+}
+
+/// What a controller purchase ended in. Return the STORE transaction id when
+/// your provider gives one (iOS: the StoreKit transaction id; Android: the Play
+/// order id `GPA.…`) so the purchase counts once against your provider's webhook.
+class AppDNAPurchaseOutcome {
+  final String type;
+  final String? transactionId;
+  final String? originalTransactionId;
+  final String? message;
+  const AppDNAPurchaseOutcome._(this.type,
+      {this.transactionId, this.originalTransactionId, this.message});
+
+  const AppDNAPurchaseOutcome.purchased(
+      {String? transactionId, String? originalTransactionId})
+      : this._('purchased',
+            transactionId: transactionId,
+            originalTransactionId: originalTransactionId);
+  const AppDNAPurchaseOutcome.cancelled() : this._('cancelled');
+  const AppDNAPurchaseOutcome.pending() : this._('pending');
+  const AppDNAPurchaseOutcome.failed([String? message])
+      : this._('failed', message: message);
+
+  Map<String, dynamic> toMap() => {
+        'type': type,
+        if (transactionId != null) 'transactionId': transactionId,
+        if (originalTransactionId != null)
+          'originalTransactionId': originalTransactionId,
+        if (message != null) 'message': message,
+      };
+}
+
+/// What a controller restore ended in.
+class AppDNARestoreOutcome {
+  final String type;
+  final List<String> productIds;
+  final String? message;
+  const AppDNARestoreOutcome._(this.type,
+      {this.productIds = const [], this.message});
+
+  const AppDNARestoreOutcome.restored(List<String> productIds)
+      : this._('restored', productIds: productIds);
+  const AppDNARestoreOutcome.failed([String? message])
+      : this._('failed', message: message);
+
+  Map<String, dynamic> toMap() => {
+        'type': type,
+        'productIds': productIds,
+        if (message != null) 'message': message,
+      };
+}
+
+/// your purchase layer (RevenueCat, Adapty, …), as AppDNA sees it.
+///
+/// Under `billingProvider` `revenueCat` / `adapty`, an AppDNA paywall plan tap
+/// calls [purchase] and its restore button calls [restorePurchases]; the native
+/// SDK does the rest (events, paywall routing). The store sheet stays your
+/// provider's.
+abstract class AppDNAPurchaseController {
+  Future<AppDNAPurchaseOutcome> purchase(
+      String productId, AppDNAPurchaseContext context);
+  Future<AppDNARestoreOutcome> restorePurchases();
+}
+
 /// Billing bridge for AppDNA in-app purchases.
 ///
 /// Provides purchase, restore, product info, and entitlement streaming
@@ -168,6 +237,52 @@ class AppDNABilling {
   void onEntitlementsChangedCallback(void Function(List<Entitlement>) callback) {
     _entitlementsCallbackSub?.cancel();
     _entitlementsCallbackSub = onEntitlementsChanged.listen(callback);
+  }
+
+  static AppDNAPurchaseController? _purchaseController;
+
+  /// buy and restore through your own purchase layer. Pass `null`
+  /// to remove it. Facade only: native calls it over the sync-callback channel.
+  Future<void> setPurchaseController(
+      AppDNAPurchaseController? controller) async {
+    _purchaseController = controller;
+    await _channel.invokeMethod(
+        'setPurchaseControllerEnabled', {'enabled': controller != null});
+  }
+
+  /// Native's purchase request (sync-callback `purchaseControllerPurchase`).
+  /// Internal: called by the plugin's sync-callback dispatcher.
+  static Future<Map<String, dynamic>> handlePurchaseControllerPurchase(
+      Map<String, dynamic> args) async {
+    final controller = _purchaseController;
+    if (controller == null) {
+      return const AppDNAPurchaseOutcome.failed(
+              'No AppDNA purchase controller is set.')
+          .toMap();
+    }
+    try {
+      final outcome = await controller.purchase(
+          args['productId'] as String? ?? '',
+          AppDNAPurchaseContext(paywallId: args['paywallId'] as String?));
+      return outcome.toMap();
+    } catch (e) {
+      return AppDNAPurchaseOutcome.failed(e.toString()).toMap();
+    }
+  }
+
+  /// Native's restore request (sync-callback `purchaseControllerRestore`).
+  static Future<Map<String, dynamic>> handlePurchaseControllerRestore() async {
+    final controller = _purchaseController;
+    if (controller == null) {
+      return const AppDNARestoreOutcome.failed(
+              'No AppDNA purchase controller is set.')
+          .toMap();
+    }
+    try {
+      return (await controller.restorePurchases()).toMap();
+    } catch (e) {
+      return AppDNARestoreOutcome.failed(e.toString()).toMap();
+    }
   }
 
   /// Purchase a product by its store product ID.
