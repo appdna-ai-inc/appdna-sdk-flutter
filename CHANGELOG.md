@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Fixed
+- From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
+  as its consents are ticked; it stayed inactive with every box ticked. No API change.
+
 ### Added
 - `AppDNA.billing.setPurchaseController(...)`: keep RevenueCat or Adapty (their Flutter SDKs) for purchases and let
   AppDNA paywalls buy through them. The native SDK calls your controller for a paywall plan tap and the restore button.
