@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
 - From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
 - From the native SDKs: a paywall plan takes its own price weight on its card (`price_font_weight`); unset keeps today's price. No API change.
 - From the native SDKs: a paywall's body stops at the pinned group's top edge on iOS as on Android, and a `cta` section's `pinned_overlays_body: true` runs it on under the group instead. No API change.
