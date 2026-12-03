@@ -4,6 +4,8 @@
 - From the native SDKs: a paywall close control on a rounded square in an authored fill (`dismiss.glyph_background: rounded_square`, `glyph_corner_radius`, `glyph_bg_color`), a shadow / glow under the CTA (`button_shadow_*`) and a header `top_inset` (#2833); unset keeps today's. No API change.
 - From the native SDKs: an onboarding slider headline's stop can be an image (`{ image_url }`) and the other stops' opacity is authorable (`stop_icon_inactive_opacity`) (#2835); unset keeps today's. No API change.
 - From the native SDKs: a line chart's comparison fill, comparison caption offset and series badge (`compare_fill`, `compare_label_offset_*`, `series_badge_*`) (#2836); unset keeps today's. No API change.
+- From the native SDKs: a paywall guarantee can be one inline row, the icon then the text (`guarantee_layout: inline`);
+  unset keeps today's. No API change.
 - From the native SDKs: a before/after `stacked_pair` chart can join its panels into one card with a divider
   (`panels_joined`, `divider_color`) and set each title line's weight (`title_font_weights`) (#2793); unset keeps
   today's. No API change.
