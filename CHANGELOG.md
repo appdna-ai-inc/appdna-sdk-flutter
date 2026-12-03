@@ -1,6 +1,8 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a paywall icon-disc timeline's rail can continue below the last step, fading out
+  (`connector_tail`); unset keeps today's rail. No API change.
 - From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`,
   `label_font_weight`); unset keeps today's name. No API change.
 - From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on
