@@ -80,6 +80,8 @@
   100) for its label; unset keeps semibold. No API change.
 - From the native SDKs: an onboarding flow takes `settings.nav_divider` (`color`, `thickness`), a hairline across
   the full width under the chrome; a step can replace or hide it. Unset draws no line. No API change.
+- From the native SDKs: an onboarding step takes `bottom_zone_floats: true`, floating its pinned CTA over the scrolling
+  content (which runs on under it), with an optional `bottom_zone_fade`. Unset keeps today's layout. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_band_shape: "capsule"` and
   `field_config.wheel_column_layout: "packed"` with `field_config.wheel_column_gap` (0-80, default 24): a capsule band and
   content-wide, centred columns; unset keeps the radius-8 band and even columns. No API change.
