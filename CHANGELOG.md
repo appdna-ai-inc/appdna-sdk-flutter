@@ -61,6 +61,9 @@
   when it is set, matching the selected ring (it was a fixed 22); unset keeps 22. No API change.
 - From the native SDKs: an onboarding step takes `content_on_nav_row: true`, starting its content at the top of the
   chrome rows (drawn over it), so a title can sit beside the back chevron; unset keeps it below. No API change.
+- From the native SDKs: a segmented onboarding `progress_bar` takes `field_config.segment_fill: "proportional"` (the fill
+  can end part-way through a segment, to `progress_value`) and `field_config.segment_track_shape: "capsule"` (rounded
+  outer ends, square inner ends); unset keeps whole, individually rounded segments. No API change.
 - From the native SDKs: each onboarding `social_login` provider takes `font_weight` (100-900, rounded to the nearest
   100) for its label; unset keeps semibold. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_band_shape: "capsule"` and
