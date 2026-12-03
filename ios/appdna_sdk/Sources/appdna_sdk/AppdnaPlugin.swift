@@ -1981,7 +1981,7 @@ private class DeepLinkDelegateForwarder: NSObject, AppDNADeepLinkDelegate, Flutt
             return (reply as? Bool) ?? true
         }
         // The delegate LAST: `setDelegate` delivers any link the SDK held while Dart had no listener (a push
-        // tapped on a cold launch, #2759), and that delivery must already go through the veto above.
+        // tapped on a cold launch), and that delivery must already go through the veto above.
         AppDNA.deepLinks.setDelegate(self)
         return nil
     }

@@ -267,7 +267,7 @@ class AppdnaPlugin internal constructor(
                 (invokeDart("shouldOpen", mapOf("url" to url, "params" to params)) as? Boolean) ?: true
             }
             // The delegate LAST: setDelegate delivers any link the SDK held while Dart had no listener (a push tapped
-            // on a cold launch, #2759), and that delivery must already go through the veto above.
+            // on a cold launch), and that delivery must already go through the veto above.
             AppDNA.deepLinks.setDelegate(fwd)
         }
         override fun onCancel(arguments: Any?) {

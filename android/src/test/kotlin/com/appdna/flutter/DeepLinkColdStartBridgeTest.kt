@@ -16,11 +16,11 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
- * #2759, the Flutter leg: a deep link that reaches native BEFORE Dart has listened on `events/deep_link`.
+ *, the Flutter leg: a deep link that reaches native BEFORE Dart has listened on `events/deep_link`.
  *
  * The cold-start case: a push tapped while the app was not running routes its `deep_link` as soon as the SDK is
  * ready, and Dart's `AppDNA.deepLinks.setDelegate` (which is what makes the plugin listen) runs later, from a widget.
- * The native delegate is the plugin's forwarder, set only in `onListen`, so before #2759 the link went to a null
+ * The native delegate is the plugin's forwarder, set only in `onListen`, so before the fix the link went to a null
  * delegate and Dart never saw it. Now native holds it and the plugin's `onListen` delivers it, through the
  * `shouldOpen` veto.
  */

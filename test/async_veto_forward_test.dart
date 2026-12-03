@@ -1,9 +1,9 @@
-// async_veto_forward_test.dart — #2765.
+// async_veto_forward_test.dart.
 //
 // The three host vetoes (`shouldOpen`, `shouldShowMessage`, `onScreenAction`) return `FutureOr<bool>`: a Flutter host
 // can answer LATER (wait for a sign-in check), as a React Native host can, and an override that returns a plain `bool`
 // keeps working. This drives the REAL sync-callback handler through the channel and reads the answer native receives.
-// RED before #2765: the generated hook was typed `bool`, so a host could not write the async override below at all.
+// RED before the fix: the generated hook was typed `bool`, so a host could not write the async override below at all.
 
 import 'dart:async';
 

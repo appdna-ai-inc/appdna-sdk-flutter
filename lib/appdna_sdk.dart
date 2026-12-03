@@ -125,7 +125,7 @@ class AppDNA {
       case 'onPermissionRequest':
         return await onboarding._delegate?.onPermissionRequest(s('permissionType'));
       // ── Host-veto decisions (D10; native seams land in Phase 2b) ─────────
-      // #2765 — each veto may answer later (FutureOr<bool>), as on React Native; awaited either way.
+      // Each veto may answer later (FutureOr<bool>), as on React Native; awaited either way.
       case 'shouldShowMessage':
         return await inAppMessages._delegate?.shouldShowMessage(s('messageId')) ?? true;
       case 'onScreenAction':
