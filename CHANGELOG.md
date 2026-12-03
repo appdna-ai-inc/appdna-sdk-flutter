@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt) (#2822); unset keeps today's eye. No API change.
 - From the native SDKs: a paywall icon-disc timeline's rail can continue below the last step, fading out
   (`connector_tail`); unset keeps today's rail. No API change.
 - From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`,
