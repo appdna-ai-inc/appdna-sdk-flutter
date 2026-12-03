@@ -14,6 +14,8 @@
 - From the native SDKs: an onboarding `button` takes a drop shadow on its own shape (`field_config.button_shadow_color`,
   `button_shadow_blur`, `button_shadow_x`, `button_shadow_y`), active and inactive alike, never on a `text` button; unset
   keeps today's look. No API change.
+- From the native SDKs: a consent-gated paywall CTA takes `cta_disabled_bg_color` / `cta_disabled_text_color` on the
+  `cta` section, drawn unfaded while the unticked box gates it; unset keeps the fade. No API change.
 - From the native SDKs: any onboarding block takes `field_config.rotation`, and a `stack` child takes
   `stack_offset_x` / `stack_offset_y` (a nudge that may reach past the stack's edge); unset keeps today's look. No API change.
 - From the native SDKs: a child of an onboarding `stack` takes `field_config.stack_align` (one of nine places), which
