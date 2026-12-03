@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a line chart's series badge pill (`series_badge_text`) draws its text dark on a light series `color` and white on a dark one. No API change.
 - From the native SDKs: a paywall pinned panel's top inset (`pinned_panel_top_inset`, 0-40); unset keeps today's 20. No API change.
 - From the native SDKs: a `stacked_pair` chart takes `value_font_weight` and `average_line_style` (`dotted`); unset keeps today's. No API change.
 - From the native SDKs: a paywall close control on a rounded square in an authored fill (`dismiss.glyph_background: rounded_square`, `glyph_corner_radius`, `glyph_bg_color`), a shadow / glow under the CTA (`button_shadow_*`) and a header `top_inset`; unset keeps today's. No API change.
