@@ -78,6 +78,8 @@
   outer ends, square inner ends); unset keeps whole, individually rounded segments. No API change.
 - From the native SDKs: each onboarding `social_login` provider takes `font_weight` (100-900, rounded to the nearest
   100) for its label; unset keeps semibold. No API change.
+- From the native SDKs: an onboarding flow takes `settings.nav_divider` (`color`, `thickness`), a hairline across
+  the full width under the chrome; a step can replace or hide it. Unset draws no line. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_band_shape: "capsule"` and
   `field_config.wheel_column_layout: "packed"` with `field_config.wheel_column_gap` (0-80, default 24): a capsule band and
   content-wide, centred columns; unset keeps the radius-8 band and even columns. No API change.
