@@ -1,6 +1,8 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`,
+  `label_font_weight`); unset keeps today's name. No API change.
 - From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on
   each side of a plan name, to set its capsule control's width; unset keeps today's. No API change.
 - From the native SDKs: an onboarding `input_select` takes `display_style: "wheel"`, a single-choice spinning wheel of
