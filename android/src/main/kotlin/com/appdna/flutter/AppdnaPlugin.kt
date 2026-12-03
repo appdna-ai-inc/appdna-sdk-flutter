@@ -1682,6 +1682,8 @@ class AppdnaPlugin internal constructor(
                 }
             }
             "stay" -> StepAdvanceResult.Stay(map["message"] as? String)
+            // SPEC-564: the host signed the user in; the flow ends (and opens `url` when given).
+            "complete", "completeWithDeepLink" -> StepAdvanceResult.bridgeCompletion(map) ?: StepAdvanceResult.Complete
             else -> StepAdvanceResult.Proceed
         }
     }

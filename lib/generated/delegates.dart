@@ -13,7 +13,7 @@ abstract class AppDNAOnboardingDelegate {
 
   void onOnboardingDismissed(String flowId, int atStep) {}
 
-  /// Async advance hook. Return a result whose type is proceed, proceedWithData, block, skipTo or stay. An empty or missing answer, or an unrecognised type, advances an ordinary step but blocks a sign-in action.
+  /// Async advance hook. Return a result whose type is proceed, proceedWithData, block, skipTo, stay, complete or completeWithDeepLink (with url; ends the flow and opens the link). An empty or missing answer, or an unrecognised type, advances an ordinary step but blocks a sign-in action.
   Future<Map<String, dynamic>> onBeforeStepAdvance(String flowId, String fromStepId, int stepIndex, String stepType, Map<String, dynamic> responses, Map<String, dynamic>? stepData) async => <String, dynamic>{};
 
   /// Async pre-render hook. Return null (default) or a config override.
