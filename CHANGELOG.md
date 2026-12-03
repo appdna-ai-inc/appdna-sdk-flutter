@@ -18,6 +18,7 @@
   filled glyphs. No API change.
 - From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt); unset keeps today's eye. No API change.
 - From the native SDKs: a paywall segmented capsule toggle takes one weight for every plan name
+- From the native SDKs: a segmented progress bar can have unequal segments (`segment_weights`); unset keeps equal segments. No API change.
   (`segmented_font_weight`) and an icon-disc timeline its step body size (`item_subtitle_font_size`); unset keeps
   today's. No API change.
 - From the native SDKs: a measurement ruler can shade its band from the leading edge to the needle
