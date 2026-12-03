@@ -1,21 +1,21 @@
 ## Unreleased
 
 ### Fixed
-- From the native SDKs: a paywall pinned panel's top inset (`pinned_panel_top_inset`, 0-40) (#2866); unset keeps today's 20. No API change.
-- From the native SDKs: a `stacked_pair` chart takes `value_font_weight` and `average_line_style` (`dotted`) (#2865); unset keeps today's. No API change.
-- From the native SDKs: a paywall close control on a rounded square in an authored fill (`dismiss.glyph_background: rounded_square`, `glyph_corner_radius`, `glyph_bg_color`), a shadow / glow under the CTA (`button_shadow_*`) and a header `top_inset` (#2833); unset keeps today's. No API change.
-- From the native SDKs: an onboarding slider headline's stop can be an image (`{ image_url }`) and the other stops' opacity is authorable (`stop_icon_inactive_opacity`) (#2835); unset keeps today's. No API change.
-- From the native SDKs: a line chart's `compare_fill: above_baseline`, a fill only where the second line rises above its first value (#2868). No API change.
-- From the native SDKs: a line chart's comparison fill, comparison caption offset and series badge (`compare_fill`, `compare_label_offset_*`, `series_badge_*`) (#2836); unset keeps today's. No API change.
+- From the native SDKs: a paywall pinned panel's top inset (`pinned_panel_top_inset`, 0-40); unset keeps today's 20. No API change.
+- From the native SDKs: a `stacked_pair` chart takes `value_font_weight` and `average_line_style` (`dotted`); unset keeps today's. No API change.
+- From the native SDKs: a paywall close control on a rounded square in an authored fill (`dismiss.glyph_background: rounded_square`, `glyph_corner_radius`, `glyph_bg_color`), a shadow / glow under the CTA (`button_shadow_*`) and a header `top_inset`; unset keeps today's. No API change.
+- From the native SDKs: an onboarding slider headline's stop can be an image (`{ image_url }`) and the other stops' opacity is authorable (`stop_icon_inactive_opacity`); unset keeps today's. No API change.
+- From the native SDKs: a line chart's `compare_fill: above_baseline`, a fill only where the second line rises above its first value. No API change.
+- From the native SDKs: a line chart's comparison fill, comparison caption offset and series badge (`compare_fill`, `compare_label_offset_*`, `series_badge_*`); unset keeps today's. No API change.
 - From the native SDKs: a paywall guarantee can be one inline row, the icon then the text (`guarantee_layout: inline`);
   unset keeps today's. No API change.
 - From the native SDKs: a before/after `stacked_pair` chart can join its panels into one card with a divider
-  (`panels_joined`, `divider_color`) and set each title line's weight (`title_font_weights`) (#2793); unset keeps
+  (`panels_joined`, `divider_color`) and set each title line's weight (`title_font_weights`); unset keeps
   today's. No API change.
 - From the native SDKs: a paywall icon-disc timeline takes `icon_style: outline`, drawing each disc glyph as its
   outline symbol, and a paywall footer note chip its icon (`footer_note_icon_style: outline`); unset keeps today's
   filled glyphs. No API change.
-- From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt) (#2822); unset keeps today's eye. No API change.
+- From the native SDKs: an onboarding `input_password`'s show / hide eye takes `field_config.reveal_icon_color` and `reveal_icon_size` (12-40 pt); unset keeps today's eye. No API change.
 - From the native SDKs: a paywall segmented capsule toggle takes one weight for every plan name
   (`segmented_font_weight`) and an icon-disc timeline its step body size (`item_subtitle_font_size`); unset keeps
   today's. No API change.
@@ -23,9 +23,9 @@
   (`ruler_fill_color`); unset keeps today's ruler. No API change.
 - From the native SDKs: a measurement ruler takes its tick width, lengths, spacing and the unit label's weight
   (`tick_width`, `tick_height`, `major_tick_height`, `tick_spacing`, `unit_font_weight`); unset keeps today's ruler. No API change.
-- From the native SDKs: a measurement ruler takes its centre needle's width and length (`needle_width`, `needle_height`) (#2867); unset keeps today's needle. No API change.
-- From the native SDKs: each onboarding `social_login` provider takes `icon_size` (10-48) for its glyph (#2870); unset keeps today's sizes. No API change.
-- From the native SDKs: a headline slider takes `stop_icon_size` and `slider_track_inset` (#2872); unset keeps today's look. No API change.
+- From the native SDKs: a measurement ruler takes its centre needle's width and length (`needle_width`, `needle_height`); unset keeps today's needle. No API change.
+- From the native SDKs: each onboarding `social_login` provider takes `icon_size` (10-48) for its glyph; unset keeps today's sizes. No API change.
+- From the native SDKs: a headline slider takes `stop_icon_size` and `slider_track_inset`; unset keeps today's look. No API change.
 - From the native SDKs: a date wheel's selection band takes its own colour (`wheel_band_color`); unset keeps the
   highlight at 10%. No API change.
 - From the native SDKs: an onboarding orbiting-icons loader takes `progress_line_gap`, the space between its progress
