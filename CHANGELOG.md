@@ -7,6 +7,8 @@
   `label_font_weight`); unset keeps today's name. No API change.
 - From the native SDKs: a paywall `segmented_toggle` with `segmented_width: hug` takes `segmented_padding`, the space on
   each side of a plan name, to set its capsule control's width; unset keeps today's. No API change.
+- From the native SDKs: a paywall `header` section's image takes alt text (`alt`), read as an image section's is:
+  blank is decorative. No API change.
 - From the native SDKs: an onboarding `input_select` takes `display_style: "wheel"`, a single-choice spinning wheel of
   its option labels (`wheel_visible_rows`, `wheel_row_height`, `wheel_font_size`, `wheel_band_color`). No API change.
 - From the native SDKs: an onboarding `calendar_month` takes `weekday_format`, `weekday_font_size`, `day_font_size`,
