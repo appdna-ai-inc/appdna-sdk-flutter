@@ -88,6 +88,7 @@
   `ymd`) to fix the order of its day, month and year columns, and `field_config.wheel_month_format: "full"` to name
   the months in full (unset keeps the locale's order and the short names). No API change.
 - From the native SDKs: a paywall's content can fade into its pinned button area (`pinned_fade_color`, `pinned_fade_height` on the `cta` section). No API change.
+- From the native SDKs: a paywall consent checkbox's ring takes its own colour and width (`consent_checkbox_border_color`, `consent_checkbox_border_width`); unset keeps today's ring. No API change.
 - From the native SDKs: a paywall consent checkbox can be round and sized, and the CTA it gates need not be faded (`consent_checkbox_shape`, `consent_checkbox_size`, `consent_dims_cta`). No API change.
 - From the native SDKs: a paywall close control can be a bare glyph, a ringed glyph or three dots (`dismiss.glyph_background`, `dismiss.glyph`). No API change.
 - From the native SDKs: a paywall CTA button takes a height (`cta_height` on the `cta` section, 36–80). No API change.
