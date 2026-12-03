@@ -10,6 +10,7 @@
 - From the native SDKs: a line chart's `compare_fill: above_baseline`, a fill only where the second line rises above its first value. No API change.
 - From the native SDKs: a chart's top guide line can sit at an authored value (`grid_top_value`); unset keeps today's guide lines. No API change.
 - From the native SDKs: a line chart's comparison fill, comparison caption offset and series badge (`compare_fill`, `compare_label_offset_*`, `series_badge_*`); unset keeps today's. No API change.
+- From the native SDKs: a paywall consent checkbox's space above the button (`consent_gap`, 0-40); unset keeps today's. No API change.
 - From the native SDKs: a paywall icon-disc timeline's step spacing (`step_gap`) and a per-item disc ring (`items[].icon_border_color`, `disc_border_width`); unset keeps today's. No API change.
 - From the native SDKs: a paywall guarantee can be one inline row, the icon then the text (`guarantee_layout: inline`);
   unset keeps today's. No API change.
