@@ -61,6 +61,8 @@
   when it is set, matching the selected ring (it was a fixed 22); unset keeps 22. No API change.
 - From the native SDKs: an onboarding step takes `content_on_nav_row: true`, starting its content at the top of the
   chrome rows (drawn over it), so a title can sit beside the back chevron; unset keeps it below. No API change.
+- From the native SDKs: each onboarding `social_login` provider takes `font_weight` (100-900, rounded to the nearest
+  100) for its label; unset keeps semibold. No API change.
 - From the native SDKs: an onboarding `date_wheel_picker` takes `field_config.wheel_band_shape: "capsule"` and
   `field_config.wheel_column_layout: "packed"` with `field_config.wheel_column_gap` (0-80, default 24): a capsule band and
   content-wide, centred columns; unset keeps the radius-8 band and even columns. No API change.
