@@ -12,6 +12,8 @@
   (`ruler_fill_color`); unset keeps today's ruler. No API change.
 - From the native SDKs: a measurement ruler takes its tick width, lengths, spacing and the unit label's weight
   (`tick_width`, `tick_height`, `major_tick_height`, `tick_spacing`, `unit_font_weight`); unset keeps today's ruler. No API change.
+- From the native SDKs: a date wheel's selection band takes its own colour (`wheel_band_color`); unset keeps the
+  highlight at 10%. No API change.
 - From the native SDKs: an onboarding orbiting-icons loader takes `progress_line_gap`, the space between its progress
   line and the orbit; unset keeps today's. No API change.
 - From the native SDKs: an onboarding date wheel takes a larger band row (`wheel_selected_font_size`) and a
