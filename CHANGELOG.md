@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a `stacked_pair` chart takes `value_font_weight` and `average_line_style` (`dotted`) (#2865); unset keeps today's. No API change.
 - From the native SDKs: a paywall close control on a rounded square in an authored fill (`dismiss.glyph_background: rounded_square`, `glyph_corner_radius`, `glyph_bg_color`), a shadow / glow under the CTA (`button_shadow_*`) and a header `top_inset` (#2833); unset keeps today's. No API change.
 - From the native SDKs: an onboarding slider headline's stop can be an image (`{ image_url }`) and the other stops' opacity is authorable (`stop_icon_inactive_opacity`) (#2835); unset keeps today's. No API change.
 - From the native SDKs: a line chart's `compare_fill: above_baseline`, a fill only where the second line rises above its first value (#2868). No API change.
