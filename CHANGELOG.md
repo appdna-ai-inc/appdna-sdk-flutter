@@ -7,6 +7,8 @@
   today's. No API change.
 - From the native SDKs: a measurement ruler can shade its band from the leading edge to the needle
   (`ruler_fill_color`); unset keeps today's ruler. No API change.
+- From the native SDKs: an onboarding date wheel takes a larger band row (`wheel_selected_font_size`) and a
+  vertical-only drum squash (`wheel_row_scale`); unset keeps today's wheel. No API change.
 - From the native SDKs: a paywall icon-disc timeline's rail can continue below the last step, fading out
   (`connector_tail`); unset keeps today's rail. No API change.
 - From the native SDKs: a paywall plan takes its own name type on its card (`label_color`, `label_font_size`,
