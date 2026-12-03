@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: Android leaves no half gap above and below a paywall's features list, as iOS draws it. No API change.
 - From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
 - From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
