@@ -145,7 +145,7 @@
 - From the native SDKs: an onboarding `input_password` block takes `field_config.show_reveal_toggle: false` to draw no
   show / hide toggle (unset keeps it). No API change.
 - From the native SDKs: an onboarding back glyph authored as a leftwards arrow (`settings.back_button_style.icon`: `←`
-  or `⟵`) is drawn as a line arrow `icon_size` wide, instead of the font's arrow at about half that width. No API change.
+  or `⟵`) is drawn as a line arrow `icon_size` wide, instead of the font's arrow, whose width is the font's own. No API change.
 - From the native SDKs: a paywall `features` section's columns and row gap (`feature_columns`, `feature_gap`) now draw on Android as on iOS. No API change.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
