@@ -1,7 +1,7 @@
 ## Unreleased
 
 ### Fixed
-- From the native SDKs: a published onboarding block, message or screen whose `block_style` mixes negative and positive margins carries each negative side under `signed_margin_*` (with `0` under `margin_*` for older SDKs); the signed value is drawn where present. No API change.
+- From the native SDKs: a published onboarding block or message block whose `block_style` mixes negative and positive margins carries each negative side under `signed_margin_*` (with `0` under `margin_*` for older SDKs); the signed value is drawn where present. No API change.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
 - From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
 - From the native SDKs: a paywall plan takes its own price weight on its card (`price_font_weight`); unset keeps today's price. No API change.
