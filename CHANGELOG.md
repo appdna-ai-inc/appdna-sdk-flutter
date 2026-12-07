@@ -2,6 +2,7 @@
 
 ### Fixed
 - From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
+- From the native SDKs: one press leaves an onboarding step at most once. Tapping a `social_login` block's email provider calls the host twice (`email_login` and the older `social_login`), and each answer could move the flow; on Android the next step was skipped. Both calls are still made and the `email_login` answer decides: the `social_login` one counts only if `email_login` is unanswered, so a host that handles only `social_login` must add `email_login`. An answer for a step already left, or a flow already completed or dismissed, is ignored, and an identical tap still being answered is not sent again. No API change.
 - From the native SDKs: the named icon `fire` draws an outline flame, as the console does, instead of the colour emoji. No API change.
 - From the native SDKs: Android draws a paywall's feature chips one text line tall, as iOS does (rows ~7dp closer). No API change.
 - From the native SDKs: a paywall plan takes its own price weight on its card (`price_font_weight`); unset keeps today's price. No API change.
