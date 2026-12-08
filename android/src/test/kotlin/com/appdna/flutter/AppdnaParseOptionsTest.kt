@@ -195,6 +195,14 @@ class AppdnaParseOptionsTest {
         assertEquals(42, set.notificationIcon)
     }
 
+    /** #3137 — the host's Apple-on-Android declaration reaches native; unset is off. */
+    @Test
+    fun `appleSignInOnAndroid reaches native and defaults to off`() {
+        assertEquals(false, plugin.parseOptions(emptyMap()).appleSignInOnAndroid)
+        assertEquals(false, plugin.parseOptions(null).appleSignInOnAndroid)
+        assertEquals(true, plugin.parseOptions(mapOf("appleSignInOnAndroid" to true)).appleSignInOnAndroid)
+    }
+
     // ── AC-11 leg 3 / AC-21: `billingProvider` ───────────────────────────────
 
     @Test

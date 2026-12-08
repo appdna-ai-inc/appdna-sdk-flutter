@@ -113,6 +113,14 @@ class AppDNAOptions {
   /// `diagnose()`.
   final int? vetoTimeout;
 
+  /// Android only. Set `true` when your app signs a user in with Apple on
+  /// Android, through Apple's web (OAuth) flow: an onboarding Social Login
+  /// block then draws its "Continue with Apple" button on Android, and a tap
+  /// reaches `onBeforeStepAdvance` as `action: social_login`,
+  /// `provider: apple`. Default false: the Apple button is not drawn on
+  /// Android. iOS always draws it and ignores this.
+  final bool? appleSignInOnAndroid;
+
   const AppDNAOptions({
     this.flushInterval,
     this.batchSize,
@@ -123,6 +131,7 @@ class AppDNAOptions {
     this.framework,
     this.requireConsent,
     this.vetoTimeout,
+    this.appleSignInOnAndroid,
   });
 
   Map<String, dynamic> toMap() => {
@@ -134,6 +143,8 @@ class AppDNAOptions {
         if (notificationIcon != null) 'notificationIcon': notificationIcon,
         if (requireConsent != null) 'requireConsent': requireConsent,
         if (vetoTimeout != null) 'vetoTimeout': vetoTimeout,
+        if (appleSignInOnAndroid != null)
+          'appleSignInOnAndroid': appleSignInOnAndroid,
         // `framework` is deliberately NOT sent: the native bridge injects it. Sending
         // it is what made it spoofable, and what let a missing key mean "native".
         // The wrapper's OWN version so native diagnose() reports it per platform.

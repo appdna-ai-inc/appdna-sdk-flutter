@@ -5,6 +5,9 @@
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- `AppDNAOptions(appleSignInOnAndroid: true)` (Android only, default false): your app runs Sign in with Apple on Android
+  (Apple's web flow), so an onboarding Social Login block draws its Apple button there. Unset, it stays hidden on
+  Android, as before. iOS always draws it. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 - From the native SDKs this release wraps: dark mode colours for onboarding flows (`settings.dark`) and paywalls (a
   `dark` map beside the button and plan-card colours). Configured in the console; no API change. See
   [Paywall](https://docs.appdna.ai/sdks/flutter/paywall).
