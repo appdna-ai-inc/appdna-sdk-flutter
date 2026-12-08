@@ -195,7 +195,7 @@ class AppdnaParseOptionsTest {
         assertEquals(42, set.notificationIcon)
     }
 
-    /** #3137 — the host's Apple-on-Android declaration reaches native; unset is off. */
+    /** The host's Apple-on-Android declaration reaches native; unset is off. */
     @Test
     fun `appleSignInOnAndroid reaches native and defaults to off`() {
         assertEquals(false, plugin.parseOptions(emptyMap()).appleSignInOnAndroid)

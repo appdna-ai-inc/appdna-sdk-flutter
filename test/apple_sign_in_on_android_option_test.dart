@@ -1,6 +1,6 @@
 // apple_sign_in_on_android_option_test.dart
 //
-// #3137 — `appleSignInOnAndroid` crosses the channel only when the host set it. The native half
+// `appleSignInOnAndroid` crosses the channel only when the host set it. The native half
 // (the plugin's `parseOptions` turning it into `AppDNAOptions.appleSignInOnAndroid`, unset = off) is
 // pinned by `AppdnaParseOptionsTest` (Android).
 

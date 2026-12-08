@@ -1450,7 +1450,7 @@ class AppdnaPlugin internal constructor(
         ).apply {
             // The exact value (0.5 s stays 0.5), which diagnose() reports as given.
             vetoTimeoutSeconds = exactVetoTimeout
-            // #3137 — the host runs Apple's web sign-in on Android, so the Apple provider is drawn.
+            // The host runs Apple's web sign-in on Android, so the Apple provider is drawn.
             appleSignInOnAndroid = map["appleSignInOnAndroid"] as? Boolean ?: false
         }
     }
