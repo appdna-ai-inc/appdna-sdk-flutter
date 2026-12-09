@@ -1,5 +1,8 @@
 ## Unreleased
 
+### Changed
+- `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
+
 ### Fixed
 - From the native SDKs: the Lucide names `pencil` and `arrow-up-right` draw their icon on iOS and Android instead of a question mark. No API change.
 - From the native SDKs: on iOS, an image with `bleed_top` as a paywall's first section reaches the top edge through the status bar, and a `stack` with no children and a `block_style` draws its own box, as on Android.
