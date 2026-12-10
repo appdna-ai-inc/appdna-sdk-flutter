@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: a block sized in points keeps its top margin outside its size, and an image with a px width and a height fills that box, as the console draws them. No API change.
 - From the native SDKs: `answer_contains` on a multi-select question routes when the chosen list holds the value (it never matched on iOS or Android). No API change.
 - From the native SDKs: on iOS, an authored `line_height` puts lines exactly `line_height x size` apart, as the console and Android do (they were about 0.19 x size further apart). No API change.
 - From the native SDKs: a step leaves no gap above a `spacer` or a `divider`, as the console draws it (each stood 12pt lower). No API change.
