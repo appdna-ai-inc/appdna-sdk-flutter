@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Fixed
+- From the native SDKs: on iOS, an authored `line_height` puts lines exactly `line_height x size` apart, as the console and Android do (they were about 0.19 x size further apart). No API change.
 - From the native SDKs: a step leaves no gap above a `spacer` or a `divider`, as the console draws it (each stood 12pt lower). No API change.
 - From the native SDKs: an onboarding date wheel's day and month columns loop, and a button gated on the wheel stays inactive until the user moves it (the wheel stores `<field_id>_untouched: true` beside the opening date until then). No API change.
 - From the native SDKs: a block_style without a border_radius no longer clips its content (iOS), as in the console. No API change.
