@@ -1239,6 +1239,14 @@ class AppdnaPlugin internal constructor(
     /** The `com.appdna.sdk/billing` channel. `internal` so the JVM billing test drives it directly. */
     internal fun handleBilling(call: MethodCall, result: Result) {
         when (call.method) {
+            // a Dart purchase controller was set or removed.
+            "setPurchaseControllerEnabled" -> {
+                val enabled = call.argument<Boolean>("enabled") ?: false
+                AppDNA.billing.setPurchaseController(
+                    if (enabled) FlutterPurchaseController { method, args, timeoutMs -> invokeDart(method, args, timeoutMs) } else null,
+                )
+                result.success(null)
+            }
             "purchase" -> {
                 val productId = call.argument<String>("productId")!!
                 val offerToken = call.argument<String>("offerToken")
@@ -1442,6 +1450,8 @@ class AppdnaPlugin internal constructor(
         ).apply {
             // The exact value (0.5 s stays 0.5), which diagnose() reports as given.
             vetoTimeoutSeconds = exactVetoTimeout
+            // The host runs Apple's web sign-in on Android, so the Apple provider is drawn.
+            appleSignInOnAndroid = map["appleSignInOnAndroid"] as? Boolean ?: false
         }
     }
 
