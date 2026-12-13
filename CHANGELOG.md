@@ -23,6 +23,7 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native SDKs: on Android, a `single_hero` plans section heroes the default plan, as iOS does (it heroed the first). No API change.
 - From the native SDKs: on Android, a `row` keeps its authored `spacing` when `row_distribution` is `center` or `end`, and when its children take the whole row (`column_ratios`, filling columns, a filling vertical row), as iOS draws it. It was dropped for every distribution but `start`. A row with no spacing authored is unchanged.
 - From the native SDKs: on Android, an onboarding `image` with a fixed `element_width` draws its authored `image_fit` (it was always contained) and, at a width of 32 to 40, its authored `height`. An unset `image_fit` is unchanged, and a width under 32 still draws in a 32dp box.
 - An unauthored trial line (`trial_text_color` unset) whose accent is below WCAG AA on a light card is drawn in that accent darkened just enough to reach 4.5:1. A dark card, an accent that already reads and an authored colour look the same as before. Android's default `vertical_stack` card ignored an authored `trial_text_color` and now takes it. Shared fixture `dto_parsing/plan_offer_colours`.
