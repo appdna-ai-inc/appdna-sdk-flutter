@@ -28,6 +28,7 @@ import ai.appdna.sdk.onboarding.AppDNAOnboardingDelegate
 import ai.appdna.sdk.onboarding.ElementInteractionResult
 import ai.appdna.sdk.onboarding.InputValidationResult
 import ai.appdna.sdk.onboarding.PermissionHandling
+import ai.appdna.sdk.onboarding.SignInRequest
 import ai.appdna.sdk.onboarding.StepAdvanceResult
 import ai.appdna.sdk.onboarding.StepConfigOverride
 import ai.appdna.sdk.paywalls.AppDNAPaywallDelegate
@@ -2028,6 +2029,15 @@ class AppdnaPlugin internal constructor(
                     mapOf("flowId" to flowId, "stepId" to stepId, "fieldId" to fieldId, "value" to value),
                     timeoutMs = InputValidationResult.bridgeTimeoutMs(),
                 ),
+            )
+
+        /**
+         * SPEC-571: a `sign_in` press, answered by Dart and decoded by core's ONE decoder. No reply, or one later than
+         * the sync-callback timeout, is false: the core then opens the in-flow sign-in step or ends the flow as a dismiss.
+         */
+        override suspend fun onSignInRequested(flowId: String, stepId: String): Boolean =
+            SignInRequest.decodeBridgeReply(
+                invokeDart("onSignInRequested", mapOf("flowId" to flowId, "stepId" to stepId)),
             )
 
         override suspend fun onPermissionRequest(permissionType: String): PermissionHandling? {

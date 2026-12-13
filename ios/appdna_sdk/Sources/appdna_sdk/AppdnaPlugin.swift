@@ -1319,6 +1319,15 @@ class OnboardingDelegateForwarder: NSObject, AppDNAOnboardingDelegate, FlutterSt
         return InputValidationResult.decodeBridgeReply(reply)
     }
 
+    /// SPEC-571: a `sign_in` press, answered by Dart over the sync channel and decoded by core's ONE decoder. No
+    /// engine, no reply or a late one (the sync-callback timeout) is `false`: the core then opens the in-flow
+    /// sign-in step or ends the flow as a dismiss.
+    func onSignInRequested(flowId: String, stepId: String) async -> Bool {
+        guard let invoker = invoker else { return false }
+        let reply = await invoker.invokeDart("onSignInRequested", ["flowId": flowId, "stepId": stepId])
+        return SignInRequest.decodeBridgeReply(reply)
+    }
+
     func onPermissionRequest(_ permissionType: String) async -> PermissionHandling? {
         guard let invoker = invoker else { return nil }
         let reply = await invoker.invokeDart("onPermissionRequest", [
