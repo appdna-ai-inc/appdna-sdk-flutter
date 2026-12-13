@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 /**
- * SPEC-571 (#2864) — the Flutter Android bridge half of `onSignInRequested`, through the REAL forwarder and the REAL
+ * the Flutter Android bridge half of `onSignInRequested`, through the REAL forwarder and the REAL
  * `invokeDart` (only the MethodChannel hop is scripted):
  *
  *  1. every reply in the shared parse fixture, in the shape the Flutter codec hands the plugin, decodes to the fixture's

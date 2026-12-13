@@ -1,6 +1,6 @@
 // sign_in_requested_forward_test.dart
 //
-// SPEC-571 (#2864) — the Dart half of `onSignInRequested`. A thin wrapper FORWARDS (ADR-001): the reply is decoded
+// the Dart half of `onSignInRequested`. A thin wrapper FORWARDS (ADR-001): the reply is decoded
 // natively by core's `SignInRequest.decodeBridgeReply` (only a boolean true is true; the shared fixture
 // delegate_contracts/sign_in_requested_reply_parse is asserted by the native bridge tests). This side proves the host's
 // boolean reaches the channel unchanged with the call's arguments, and that a host which does not override the hook,

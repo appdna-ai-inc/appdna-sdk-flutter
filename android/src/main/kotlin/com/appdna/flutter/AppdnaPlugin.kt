@@ -2032,7 +2032,7 @@ class AppdnaPlugin internal constructor(
             )
 
         /**
-         * SPEC-571: a `sign_in` press, answered by Dart and decoded by core's ONE decoder. No reply, or one later than
+         * a `sign_in` press, answered by Dart and decoded by core's ONE decoder. No reply, or one later than
          * the sync-callback timeout, is false: the core then opens the in-flow sign-in step or ends the flow as a dismiss.
          */
         override suspend fun onSignInRequested(flowId: String, stepId: String): Boolean =
