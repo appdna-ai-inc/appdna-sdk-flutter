@@ -1,6 +1,7 @@
 ## Unreleased
 
 ### Changed
+- From the native SDKs: **on Android, some published designs look different after this update, with no republish.** A background gradient on an onboarding step, a survey or a styled container with unevenly spaced stops draws its colours at the positions you authored (they were spread evenly); on a step or a survey a diagonal one also spans the whole box. Any paywall page gradient other than two colours at 0 and 100 draws every colour at its position (the second was stretched to the end and later ones were not drawn). No API change.
 - From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
   A Back tap emits `paywall_back` (no `paywall_close`), and `AppDNAPaywallDelegate` gains `onPaywallBack(paywallId)`,
   called before `onPaywallDismissed`. Shown from an onboarding flow, Back returns the user to the step that opened the
@@ -24,6 +25,7 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native SDKs: on Android, a `text_link` dismiss ("No thanks") under a paywall CTA sits 8 dp below the button, inside its section, as the console previews it; it was a 48 dp row lower down. No API change.
 - From the native SDKs: a full-content `segmented_toggle` draws an unselected segment's unauthored savings and trial lines in colours that read on its track. No API change.
 - From the native SDKs: on Android, a `single_hero` plans section heroes the default plan, as iOS does (it heroed the first). No API change.
 - From the native SDKs: on Android, a `row` keeps its authored `spacing` when `row_distribution` is `center` or `end`, and when its children take the whole row (`column_ratios`, filling columns, a filling vertical row), as iOS draws it. It was dropped for every distribution but `start`. A row with no spacing authored is unchanged.
