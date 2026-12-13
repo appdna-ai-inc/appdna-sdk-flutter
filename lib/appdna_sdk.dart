@@ -124,6 +124,9 @@ class AppDNA {
         return await validator.onValidateInput(s('flowId'), s('stepId'), s('fieldId'), s('value'));
       case 'onPermissionRequest':
         return await onboarding._delegate?.onPermissionRequest(s('permissionType'));
+      // no delegate answers false (the SDK opens the in-flow sign-in step or ends the flow as a dismiss).
+      case 'onSignInRequested':
+        return await onboarding._delegate?.onSignInRequested(s('flowId'), s('stepId')) ?? false;
       // ── Host-veto decisions (D10; native seams land in Phase 2b) ─────────
       // Each veto may answer later (FutureOr<bool>), as on React Native; awaited either way.
       case 'shouldShowMessage':

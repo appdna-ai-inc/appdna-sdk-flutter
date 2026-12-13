@@ -31,6 +31,9 @@ abstract class AppDNAOnboardingDelegate {
   Future<Map<String, dynamic>?> onPermissionRequest(String permissionType) async => null;
 
   void onPermissionResult(String flowId, String stepId, String permissionType, bool granted) {}
+
+  /// A sign_in button ("I already have an account") was pressed. Return true when your app takes the user to its own sign-in: the SDK closes the flow and does not call onOnboardingDismissed. Return false (the default) and the SDK opens the in-flow sign-in step the button names, or else ends the flow as a dismiss.
+  Future<bool> onSignInRequested(String flowId, String stepId) async => false;
 }
 
 /// 14 paywall lifecycle methods incl. purchase, Back, restore lifecycle (started/completed/failed), post-purchase deep-link/next-step.
