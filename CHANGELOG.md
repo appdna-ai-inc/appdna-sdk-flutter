@@ -14,6 +14,7 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native SDKs: on Android, a one-tap `product_as_cta` plan in a paywall section pinned to the bottom zone buys when tapped, and a promo code in a pinned `promo_input` (or in the leading pane of a wide window) reaches the delegate instead of being refused. No API change.
 - From the native SDKs: on Android, an unstyled paywall plan card matches iOS: the selected card is the brand accent at 10% over the page (it was grey on a white page), an unselected one white at 10% with a 1pt grey edge. No API change.
 - From the native SDKs: Android draws a paywall testimonial's `author_style` on the `minimal` layout, as iOS does. No API change.
 - From the native SDKs: on iOS, a paywall spacer section is the whole gap between its neighbours, as in the console (it drew 16pt more on each side). No API change.
