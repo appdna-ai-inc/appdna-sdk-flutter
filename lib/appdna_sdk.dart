@@ -125,12 +125,13 @@ class AppDNA {
       case 'onPermissionRequest':
         return await onboarding._delegate?.onPermissionRequest(s('permissionType'));
       // ── Host-veto decisions (D10; native seams land in Phase 2b) ─────────
+      // Each veto may answer later (FutureOr<bool>), as on React Native; awaited either way.
       case 'shouldShowMessage':
-        return inAppMessages._delegate?.shouldShowMessage(s('messageId')) ?? true;
+        return await inAppMessages._delegate?.shouldShowMessage(s('messageId')) ?? true;
       case 'onScreenAction':
-        return screen._delegate?.onScreenAction(s('screenId'), m('action')) ?? true;
+        return await screen._delegate?.onScreenAction(s('screenId'), m('action')) ?? true;
       case 'shouldOpen':
-        return deepLinks._delegate?.shouldOpen(s('url'), m('params')) ?? true;
+        return await deepLinks._delegate?.shouldOpen(s('url'), m('params')) ?? true;
       // Promo-code veto — completion-based natively. Default REJECT (false)
       // when no delegate is registered (native also rejects on timeout).
       // native asks the host's purchase controller to buy / restore.

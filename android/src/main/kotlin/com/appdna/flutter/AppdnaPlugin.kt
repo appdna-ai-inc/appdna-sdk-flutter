@@ -260,13 +260,15 @@ class AppdnaPlugin internal constructor(
             deepLinkEventSink = events
             val fwd = DeepLinkDelegateForwarder()
             deepLinkForwarder = fwd
-            AppDNA.deepLinks.setDelegate(fwd)
             // Register the NET-NEW async shouldOpen veto.
             // The native handleURL() awaits this before dispatching the
             // deep link; null/timeout → allow (open).
             AppDNA.deepLinks.asyncShouldOpen = { url, params ->
                 (invokeDart("shouldOpen", mapOf("url" to url, "params" to params)) as? Boolean) ?: true
             }
+            // The delegate LAST: setDelegate delivers any link the SDK held while Dart had no listener (a push tapped
+            // on a cold launch), and that delivery must already go through the veto above.
+            AppDNA.deepLinks.setDelegate(fwd)
         }
         override fun onCancel(arguments: Any?) {
             AppDNA.deepLinks.setDelegate(null)

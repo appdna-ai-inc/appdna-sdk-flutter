@@ -14,6 +14,8 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
+  The native SDK now holds it and delivers it when you call `AppDNA.deepLinks.setDelegate`. The `shouldOpen` veto is registered first, so the held link goes through it.
 - From the native SDKs: on Android, a paywall opens on its default plan with the CTA enabled, the close control shown (unless it has an authored delay) and the content below the status bar from its first frame; it used to flash a faded CTA with no plan and no close. No API change.
 - From the native SDKs: on Android, a `Restore Purchases` link in a paywall `legal` row pinned to the bottom zone above the CTA restores when tapped (it did nothing). No API change.
 - From the native SDKs: on Android, a one-tap `product_as_cta` plan in a paywall section pinned to the bottom zone buys when tapped, and a promo code in a pinned `promo_input` (or in the leading pane of a wide window) reaches the delegate instead of being refused. No API change.
@@ -199,6 +201,11 @@
   as its consents are ticked; it stayed inactive with every box ticked. No API change.
 
 ### Added
+- `shouldOpen`, `shouldShowMessage` and `onScreenAction` return `FutureOr<bool>`: a host can answer later (await a
+  sign-in check) instead of only synchronously, as on React Native. An override that returns `bool` keeps compiling.
+- From the native SDKs: links to screens in your own app go to `AppDNA.deepLinks.setDelegate`'s `onDeepLinkReceived`
+  from every surface (push, in-app message, onboarding, paywall, AppDNA screen), with `appdna_source` in `params`; with
+  no delegate the system opens them. See [Deep links](https://docs.appdna.ai/sdks/flutter/deep-links#opening-screens-in-your-app).
 - `AppDNAOptions(appleSignInOnAndroid: true)` (Android only, default false): your app runs Sign in with Apple on Android
   (Apple's web flow), so an onboarding Social Login block draws its Apple button there. Unset, it stays hidden on
   Android, as before. iOS always draws it. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
