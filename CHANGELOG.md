@@ -1,3 +1,8 @@
+## 1.0.34 — unreleased
+
+### Added
+- From the native SDKs: an onboarding flow or step takes `bottom_zone_edge`, a line, a soft shade and a fill at the top of the pinned button's area. Unset draws nothing. No API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
+
 ## Unreleased
 
 ### Changed
