@@ -1,7 +1,7 @@
 ## Unreleased
 
 ### Changed
-- From the native SDKs: **on Android, some published designs look different after this update, with no republish.** A background gradient on an onboarding step, a survey or a styled container with unevenly spaced stops draws its colours at the positions you authored (they were spread evenly); on a step or a survey a diagonal one also spans the whole box. Any paywall page gradient other than two colours at 0 and 100 draws every colour at its position (the second was stretched to the end and later ones were not drawn). No API change.
+- From the native SDKs: **on Android, some published designs look different after this update, with no republish.** A background gradient on an onboarding step, a survey or a styled container with unevenly spaced stops draws its colours at the positions you authored (they were spread evenly). Every survey gradient, on its background and its button, now spans the box it is drawn in (it ran over a fixed 1000 px), and so does a diagonal one on a step. Any paywall page gradient other than two colours at 0 and 100 draws every colour at its position (the second was stretched to the end and later ones were not drawn). No API change.
 - From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
   A Back tap emits `paywall_back` (no `paywall_close`), and `AppDNAPaywallDelegate` gains `onPaywallBack(paywallId)`,
   called before `onPaywallDismissed`. Shown from an onboarding flow, Back returns the user to the step that opened the
