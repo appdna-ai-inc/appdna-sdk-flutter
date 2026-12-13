@@ -22,6 +22,7 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native SDKs: Android leaves no half gap above and below a paywall's features list, as iOS draws it. No API change.
 - A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
   The native SDK now holds it and delivers it when you call `AppDNA.deepLinks.setDelegate`. The `shouldOpen` veto is registered first, so the held link goes through it.
 - From the native SDKs: on Android, a paywall opens on its default plan with the CTA enabled, the close control shown (unless it has an authored delay) and the content below the status bar from its first frame; it used to flash a faded CTA with no plan and no close. No API change.
