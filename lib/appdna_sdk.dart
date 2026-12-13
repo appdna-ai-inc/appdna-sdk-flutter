@@ -522,8 +522,11 @@ class AppDNA {
 
   // MARK: - lifecycle / core (full native parity)
 
-  /// Register background tasks (iOS `BGTaskScheduler` event-upload / Android
-  /// WorkManager). Call once at startup after `configure`. Real on both.
+  /// Android: schedules the SDK's periodic config refresh (WorkManager). Call it once, after `configure`.
+  ///
+  /// iOS: registers the background event upload. Apple documents that this happens before the app finishes launching,
+  /// and Dart runs later, so call `AppDNA.registerBackgroundTasks()` in your `AppDelegate` instead. If iOS does not accept
+  /// the registration, the SDK logs why and nothing else changes.
   static Future<void> registerBackgroundTasks() async {
     await _channel.invokeMethod('registerBackgroundTasks');
   }

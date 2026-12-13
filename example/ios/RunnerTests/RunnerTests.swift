@@ -224,6 +224,48 @@ class RunnerTests: XCTestCase {
         XCTAssertTrue(OnboardingDelegateForwarder.isExplicitDecision(["type": "skipTo", "stepId": "plan_step"]))
     }
 
+    /// The Dart side of the sync channel: records the call and answers with `reply`; with no reply it stays silent.
+    private final class FakeDart: NSObject, FlutterBinaryMessenger {
+        private let codec = FlutterStandardMethodCodec.sharedInstance()
+        private let reply: Any?
+        private let silent: Bool
+        private(set) var calls: [FlutterMethodCall] = []
+        init(reply: Any?, silent: Bool = false) { self.reply = reply; self.silent = silent }
+        func send(onChannel channel: String, message: Data?) { send(onChannel: channel, message: message, binaryReply: nil) }
+        func send(onChannel channel: String, message: Data?, binaryReply callback: FlutterBinaryReply?) {
+            if let message { calls.append(codec.decodeMethodCall(message)) }
+            if !silent { callback?(codec.encodeSuccessEnvelope(reply)) }
+        }
+        func setMessageHandlerOnChannel(_ channel: String, binaryMessageHandler handler: FlutterBinaryMessageHandler?) -> FlutterBinaryMessengerConnection { 0 }
+        func cleanUpConnection(_ connection: FlutterBinaryMessengerConnection) {}
+    }
+
+    private func signInAnswer(_ dart: FakeDart) async -> Bool {
+        let invoker = SyncCallbackInvoker(channel: FlutterMethodChannel(name: "test/sync", binaryMessenger: dart), timeout: 0.3)
+        let forwarder = OnboardingDelegateForwarder()
+        forwarder.invoker = invoker   // weak: `invoker` is held here until the answer is back
+        let taken = await forwarder.onSignInRequested(flowId: "flow", stepId: "welcome")
+        withExtendedLifetime(invoker) {}
+        return taken
+    }
+
+    /// The app's answer to a `sign_in` press, over the REAL method channel codec, invoker and forwarder to the Bool core acts
+    /// on: only `true` means "my app signs the user in" (core ends the flow); anything else lets core open the in-flow step.
+    @MainActor
+    func testTheAppsSignInAnswerReachesCoreAndOnlyTrueTakesIt() async {
+        for (reply, expected) in [(true, true), (false, false), (1, false), ("true", false), (nil, false)] as [(Any?, Bool)] {
+            let dart = FakeDart(reply: reply)
+            let taken = await signInAnswer(dart)
+            XCTAssertEqual(taken, expected, "Dart answered \(String(describing: reply))")
+            XCTAssertEqual(dart.calls.map(\.method), ["onSignInRequested"])
+            XCTAssertEqual(dart.calls.first?.arguments as? [String: String], ["flowId": "flow", "stepId": "welcome"])
+        }
+        let silent = FakeDart(reply: nil, silent: true)
+        let unanswered = await signInAnswer(silent)
+        XCTAssertFalse(unanswered, "Dart never answers: core opens the in-flow sign-in step")
+        XCTAssertEqual(silent.calls.count, 1, "control: it was asked")
+    }
+
     /// With no invoker nobody can answer, and silence never lets a sign-in action
     /// through. It used to return `.proceed` for every step.
     func testNoInvokerBlocksASignInActionAndProceedsAnOrdinaryStep() async {
