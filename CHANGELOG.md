@@ -22,6 +22,7 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native SDKs: on Android, an `orbiting_icons` loader item whose `icon` is a name (`sparkles`) draws its glyph, as iOS does, instead of printing the word. Emoji are unchanged; a name with no glyph draws nothing.
 - From the native SDKs: Android leaves no half gap above and below a paywall's features list, as iOS draws it. No API change.
 - A deep link that arrived before your Dart / JS deep-link delegate existed (a push that cold-launched the app) was lost.
   The native SDK now holds it and delivers it when you call `AppDNA.deepLinks.setDelegate`. The `shouldOpen` veto is registered first, so the held link goes through it.
