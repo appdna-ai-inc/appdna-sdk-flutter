@@ -26,6 +26,10 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native iOS SDK: an app that lists `ai.appdna.sdk.eventUpload` in `BGTaskSchedulerPermittedIdentifiers` and never
+  registers it could crash when it went to the background with events queued. It no longer
+  does; the events are sent the next time the app is open. To turn background upload on, register it in your
+  `AppDelegate`: see [installation](https://docs.appdna.ai/sdks/flutter/installation#optional-upload-events-in-the-background-on-ios).
 - From the native Android SDK: a paywall CTA section with a `style.container` padding keeps its button's height. The padding was taken out of the button, so a 48 button drew 19 to 28 tall. The section's padding, background and border are now around everything in it (consent line, button, Restore, "No thanks", footer row), as the console draws it, and they no longer cut the button's glow. On iOS that box is still around the button only. An `image` or `spacer` section with a padding keeps its height as well; a small padded picture was not drawn at all. No API change.
 - From the native Android SDK: a child of a vertical onboarding `row` with both an `element_width` (points, or a percentage below 100) and a `horizontal_align` keeps its width, placed by the row's `align_items`, as iOS and the console draw it; it was drawn as wide as the row. This applies to flows published since the newer placement rules (November 2026, `settings.placement_rules: 2`), with no republish; a flow published before then is unchanged until it is published again. No API change.
 - From the native SDKs: on Android, a `text_link` dismiss ("No thanks") under a paywall CTA sits 8 dp below the button, inside its section, as the console previews it; it was a 48 dp row lower down. No API change.
