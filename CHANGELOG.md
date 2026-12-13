@@ -24,6 +24,7 @@
 - `onMessageAction` and `onOnboardingCompleted` arrive once the SDK's screen is gone (the native SDKs now call them after the message or the flow has closed), so a route or dialog pushed from either callback stays up. No Dart API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
+- From the native SDKs: a full-content `segmented_toggle` draws an unselected segment's unauthored savings and trial lines in colours that read on its track (#3299). No API change.
 - From the native SDKs: on Android, a `single_hero` plans section heroes the default plan, as iOS does (it heroed the first). No API change.
 - From the native SDKs: on Android, a `row` keeps its authored `spacing` when `row_distribution` is `center` or `end`, and when its children take the whole row (`column_ratios`, filling columns, a filling vertical row), as iOS draws it. It was dropped for every distribution but `start`. A row with no spacing authored is unchanged.
 - From the native SDKs: on Android, an onboarding `image` with a fixed `element_width` draws its authored `image_fit` (it was always contained) and, at a width of 32 to 40, its authored `height`. An unset `image_fit` is unchanged, and a width under 32 still draws in a 32dp box.
