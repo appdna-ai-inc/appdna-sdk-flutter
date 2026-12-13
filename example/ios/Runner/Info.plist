@@ -28,6 +28,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- The SDK receives the links (SceneDelegate.swift). With Flutter's own link handling on, a link that starts the
+	     app and matches no route is opened a second time, so the delegate would get it twice. -->
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
 	<!-- UIScene lifecycle: required by iOS 27 of an app built with Xcode 27. -->
 	<key>UIApplicationSceneManifest</key>
 	<dict>
