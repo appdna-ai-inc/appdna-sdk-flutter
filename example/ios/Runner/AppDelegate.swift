@@ -1,14 +1,12 @@
 import Flutter
 import StoreKit
 import UIKit
-#if canImport(AppDNASDK)
-import AppDNASDK
-#else
-import appdna_sdk
-#endif
 
+/// The app is on the UIScene lifecycle (Info.plist `UIApplicationSceneManifest`), which iOS 27 requires of an app
+/// built with Xcode 27. Links therefore arrive in SceneDelegate.swift, not here, and there is no window yet when
+/// `didFinishLaunching` runs: plugins and channels are set up in `didInitializeImplicitFlutterEngine`.
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   /// Opt-in launch values for test harnesses (see `_readLaunchValues` in lib/main.dart): launch
   /// arguments such as `-appdnaApiKey <key>` land in the NSUserDefaults argument domain. Only the keys
   /// below are exposed; with no arguments the map is empty and nothing changes.
@@ -30,45 +28,6 @@ import appdna_sdk
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GeneratedPluginRegistrant.register(with: self)
-    if let controller = window?.rootViewController as? FlutterViewController {
-      FlutterMethodChannel(name: "appdna_example/launch", binaryMessenger: controller.binaryMessenger)
-        .setMethodCallHandler { call, result in
-          guard call.method == "launchValues" else { return result(FlutterMethodNotImplemented) }
-          var values: [String: String] = [:]
-          for key in Self.launchKeys {
-            if let v = UserDefaults.standard.string(forKey: key) { values[key] = v }
-          }
-          // `appdnaEnv=sandbox` exactly when this build carries a base-URL override
-          // (Info.plist `AppDNABaseURLOverride` ← `$(APPDNA_BASE_URL_OVERRIDE)` from the uncommitted
-          // Local.xcconfig). Emitted even with no launch arguments.
-          if let override = Bundle.main.object(forInfoDictionaryKey: "AppDNABaseURLOverride") as? String,
-             !override.trimmingCharacters(in: .whitespaces).isEmpty {
-            values["appdnaEnv"] = "sandbox"
-          }
-          result(values)
-        }
-      // The host's OWN StoreKit calls, for the ownership device rows.
-      FlutterMethodChannel(name: "appdna_example/host", binaryMessenger: controller.binaryMessenger)
-        .setMethodCallHandler { call, result in
-          switch call.method {
-          case "hostBuy":
-            let productId = (call.arguments as? [String: Any])?["productId"] as? String ?? "ai.appdna.test.monthly"
-            Task {
-              let outcome = await Self.hostBuyWithoutFinishing(productId)
-              await Self.logTransactions()
-              DispatchQueue.main.async { result(outcome) }
-            }
-          case "logTransactions":
-            Task {
-              await Self.logTransactions()
-              DispatchQueue.main.async { result(nil) }
-            }
-          default:
-            result(FlutterMethodNotImplemented)
-          }
-        }
-    }
     // After every foreground (the rows background/foreground the app, then read the log).
     NotificationCenter.default.addObserver(
       forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main
@@ -76,14 +35,45 @@ import appdna_sdk
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
-
-  /// `appdnasample://…` (declared in Info.plist): a custom-scheme CTA or push deep link the OS opens is
-  /// handed to the SDK, which passes it to the deep-link delegate.
-  override func application(
-    _ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]
-  ) -> Bool {
-    AppDNA.deepLinks.handleURL(url)
-    return super.application(app, open: url, options: options)
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    let messenger = engineBridge.applicationRegistrar.messenger()
+    FlutterMethodChannel(name: "appdna_example/launch", binaryMessenger: messenger)
+      .setMethodCallHandler { call, result in
+        guard call.method == "launchValues" else { return result(FlutterMethodNotImplemented) }
+        var values: [String: String] = [:]
+        for key in Self.launchKeys {
+          if let v = UserDefaults.standard.string(forKey: key) { values[key] = v }
+        }
+        // `appdnaEnv=sandbox` exactly when this build carries a base-URL override
+        // (Info.plist `AppDNABaseURLOverride` ← `$(APPDNA_BASE_URL_OVERRIDE)` from the uncommitted
+        // Local.xcconfig). Emitted even with no launch arguments.
+        if let override = Bundle.main.object(forInfoDictionaryKey: "AppDNABaseURLOverride") as? String,
+           !override.trimmingCharacters(in: .whitespaces).isEmpty {
+          values["appdnaEnv"] = "sandbox"
+        }
+        result(values)
+      }
+    // The host's OWN StoreKit calls, for the ownership device rows.
+    FlutterMethodChannel(name: "appdna_example/host", binaryMessenger: messenger)
+      .setMethodCallHandler { call, result in
+        switch call.method {
+        case "hostBuy":
+          let productId = (call.arguments as? [String: Any])?["productId"] as? String ?? "ai.appdna.test.monthly"
+          Task {
+            let outcome = await Self.hostBuyWithoutFinishing(productId)
+            await Self.logTransactions()
+            DispatchQueue.main.async { result(outcome) }
+          }
+        case "logTransactions":
+          Task {
+            await Self.logTransactions()
+            DispatchQueue.main.async { result(nil) }
+          }
+        default:
+          result(FlutterMethodNotImplemented)
+        }
+      }
   }
 
   /// A purchase the HOST makes and deliberately does not finish — the shape of an app whose own
