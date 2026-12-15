@@ -1,4 +1,4 @@
-## Unreleased
+## 1.0.33
 
 ### Changed
 - Xcode 27: an iOS app with the SDK did not build, because Xcode 27 refuses a pod target below iOS 15.0 ("The iOS
