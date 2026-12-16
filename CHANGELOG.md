@@ -1,3 +1,9 @@
+## Unreleased
+
+### Fixed
+- From the native SDKs: a paywall legal line's `[label](appdna://restore)` link runs Restore Purchases when tapped (it
+  opened as an address, which restored nothing). No API change.
+
 ## 1.0.33
 
 ### Changed
