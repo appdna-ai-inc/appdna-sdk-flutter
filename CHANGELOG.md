@@ -1,3 +1,8 @@
+## Unreleased
+
+### Added
+- From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
+
 ## 1.0.33
 
 ### Changed
