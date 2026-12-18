@@ -57,6 +57,11 @@
 - From the native SDKs: a paywall legal line's `[label](appdna://restore)` link runs Restore Purchases when tapped (it
   opened as an address, which restored nothing). No API change.
 
+## Unreleased
+
+### Added
+- From the native SDKs: an `agreement` block's checkbox size is authorable (`field_config.checkbox_size`, 16-40, unset 22).
+
 ## 1.0.33
 
 ### Changed
