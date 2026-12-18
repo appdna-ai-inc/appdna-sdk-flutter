@@ -401,6 +401,11 @@
 ### Added
 - From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
 
+## Unreleased
+
+### Fixed
+- From the Android SDK: an unknown icon name draws a tinted question-mark circle, as on iOS (it was a plain "?").
+
 ## 1.0.32
 
 ### Added
