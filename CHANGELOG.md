@@ -29,7 +29,13 @@
 
 ## Unreleased
 
+## 1.0.33
+
 ### Changed
+- Xcode 27: an iOS app with the SDK did not build, because Xcode 27 refuses a pod target below iOS 15.0 ("The iOS
+  Simulator deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 11.0, but the range of supported deployment target
+  versions is 15.0 to 27.2.x") and some of the SDK's pods, and Flutter's own, declare 9.0 to 14.0. The installation page
+  has the `post_install` snippet that raises them. No code change.
 - From the native SDKs: **on Android, some published designs look different after this update, with no republish.** A background gradient on an onboarding step, a survey or a styled container with unevenly spaced stops draws its colours at the positions you authored (they were spread evenly). Every survey gradient, on its background and its button, now spans the box it is drawn in (it ran over a fixed 1000 px), and so does a diagonal one on a step. Any paywall page gradient other than two colours at 0 and 100 draws every colour at its position (the second was stretched to the end and later ones were not drawn). In an onboarding flow published since the newer placement rules (November 2026), a child of a vertical `row` with both a width and a `horizontal_align` is drawn at its width (it filled the row). A paywall CTA section with its own padding, background or border draws its button at full height, with the section's box around it (the padding was taken out of the button). A paywall `image` or `spacer` section with its own padding keeps its full height too, so a small picture can appear where none was drawn. A "No thanks" text link on a paywall with a footer row is drawn above that row (it was below it). An onboarding image with a fixed width, a `height` and no `image_fit` fills its box and is cropped (the whole picture was drawn inside it). No API change.
 - From the native SDKs: **on iOS, some published designs look different after this update, with no republish.** A background gradient on an onboarding step, a survey or a styled container draws its colours at the positions you authored (they were spread evenly). A paywall button with no `cta_height` is 56 points tall (about 52 before), and its label is bold when no `cta_font_weight` is set (semibold before). `carousel_cards` plan cards are 16 points wider and sit `card_gap` apart (12 when unset). **The default measurement ruler looks different:** all its ticks stand on one line with the numbers in a row below, and the selected tick is under the needle (the short ticks floated beside the long ones, and the selected tick was beside the needle). No API change.
 - From the native SDKs this release wraps: the paywall's Back button (`dismiss.back`) is its own action, not the close.
@@ -248,10 +254,17 @@
 - From the native SDKs: a purchase made on a paywall shown inside a running experiment is sent to the AppDNA server
   with its `experiment_id` (either bucket) as well as its `paywall_id`, so the subscription is attributed to both. No
   API change.
-- From the native SDKs: a survey's response is sent, `survey_completed` is tracked and `onSurveyCompleted` is called at Submit, while the
-  thank-you is on screen, once. With a thank-you animation the released SDKs did this 2.5 s later, and leaving in between
+- From the native SDKs: a survey's response is sent and `survey_completed` is tracked at Submit, while the thank-you is
+  on screen, once. `onSurveyCompleted` is called at Submit on Android, and on iOS once the survey has left the screen, so
+  a screen you show from it stays up. With a thank-you animation the released SDKs sent the response 2.5 s later, and leaving in between
   could lose the response (killing the app; on Android also Back, a tap outside or a theme change). Closing the thank-you early is never reported as a dismissal. A review
   prompt or a feedback form waits until the thank-you has closed, and so do in-app message triggers. No API change.
+- From the native iOS SDK: a subscription bought before your app had the AppDNA SDK could be reported as a NEW purchase (`purchase_completed`
+  with its price, `subscription_started`, `onPurchaseCompleted`) when it renewed while the app was open. It no longer is.
+  Released versions do this once per subscriber; purchases reported earlier are not corrected by the update. No API change.
+- From the native iOS SDK: an Ask to Buy or interrupted purchase that is approved while the SDK is starting is now reported
+  (`purchase_completed`, `onPurchaseCompleted`): the SDK listens to StoreKit from the start instead of after its first
+  subscription check. A transaction StoreKit cannot verify is still skipped, and now logs a warning. No API change.
 - From the native iOS SDK: a survey swiped away before Submit is reported (`survey_dismissed`, `onSurveyDismissed`) and no longer stops every
   later survey from showing until the app is relaunched.
 - From the native SDKs: a button gated on an Agreement that holds several consents (`cta_dependencies`) now turns active
