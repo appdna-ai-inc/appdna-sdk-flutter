@@ -380,6 +380,11 @@
 - From the native SDKs this release wraps: an unstyled testimonial card on a dark paywall is readable (a faint tint
   instead of a near-white card under light text). No API change.
 
+## Unreleased
+
+### Added
+- From the native SDKs: a card-layout `timeline` item can draw an image in its disc (`timeline_items[].image_url`).
+
 ## 1.0.32
 
 ### Added
