@@ -905,14 +905,13 @@ public class AppdnaPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
         case "restorePurchases":
             Task {
                 do {
-                    // Native `restorePurchases()` now returns restored product IDs
-                    // ([String]). To preserve the Dart `List<Entitlement>` contract
-                    // we trigger the restore, then return the current entitlements.
-                    _ = try await AppDNA.billing.restorePurchases()
-                    let entitlements = await AppDNA.billing.getEntitlements()
-                    let maps = entitlements.map { $0.toFlutterMap() }
+                    // The restored PRODUCT IDS, exactly what native `restorePurchases()` returns (and
+                    // what Android, React Native and the IR's `stringArray` give). It used to
+                    // discard them and answer `getEntitlements()`, which under `revenueCat` / `adapty`
+                    // reads StoreKit, not the provider, so a purchase-controller restore came back `[]`.
+                    let restored = try await AppDNA.billing.restorePurchases()
                     DispatchQueue.main.async {
-                        result(maps)
+                        result(restored)
                     }
                 } catch {
                     DispatchQueue.main.async {

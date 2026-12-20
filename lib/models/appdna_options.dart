@@ -12,10 +12,13 @@ enum AppDNALogLevel { none, error, warning, info, debug }
 /// Only [storeKit2] (the default: AppDNA's own billing — StoreKit 2 on iOS,
 /// Google Play Billing on Android) lets the SDK buy, finish (iOS) and
 /// acknowledge (Android) purchases. Under [revenueCat], `adapty` or [none] the
-/// SDK never finishes, acknowledges or consumes a transaction: a paywall plan
-/// tap reports `onPaywallPurchaseFailed` with `errorType: 'providerNotAvailable'`
-/// and the tapped `productId`, so your app starts the purchase with its own
-/// provider; `billing.restorePurchases()` throws `RESTORE_ERROR` with
+/// SDK never finishes, acknowledges or consumes a transaction. Under
+/// [revenueCat] / `adapty` with a purchase controller
+/// (`billing.setPurchaseController`), a paywall plan tap and
+/// `billing.restorePurchases()` go through your controller. Without one, or
+/// under [none], a plan tap reports `onPaywallPurchaseFailed` with
+/// `errorType: 'providerNotAvailable'` and the tapped `productId`, and
+/// `billing.restorePurchases()` throws `RESTORE_ERROR` with
 /// `details['errorType'] == 'providerNotAvailable'`.
 ///
 /// Value-less providers cross the channel as a bare string; `adapty` carries an

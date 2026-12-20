@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Changed
+
+- **API change:** `AppDNA.billing.restorePurchases()` returns the restored **product ids** (`Future<List<String>>`), as the iOS, Android and React Native SDKs do. It returned `List<Entitlement>`, the store's entitlements read after the restore, so under `revenueCat` / `adapty` with a purchase controller it came back empty while your provider had restored the purchase. Code that read `.productId` from each element now uses the string itself; call `getEntitlements()` for entitlement objects. See [Billing](https://docs.appdna.ai/sdks/flutter/billing#restore-purchases).
+
 ## 1.0.34
 
 ### Added

@@ -1306,15 +1306,14 @@ class AppdnaPlugin internal constructor(
                 }
             }
             "restorePurchases" -> {
-                // sdk-android 1.0.39: restorePurchases() now returns List<String>
-                // (restored product ids). The Dart channel contract still expects
-                // List<Entitlement> maps, so trigger the restore then read the
-                // refreshed entitlements from the cache.
+                // The restored PRODUCT IDS, exactly what native `restorePurchases()` returns (and what
+                // iOS, React Native and the IR's `stringArray` give). It used to discard them
+                // and answer `getEntitlements()`, which under `revenueCat` / `adapty` reads the store,
+                // not the provider, so a purchase-controller restore came back `[]` while the provider
+                // had restored the purchase.
                 scope.launch {
                     try {
-                        AppDNA.billing.restorePurchases()
-                        val entitlements = AppDNA.billing.getEntitlements()
-                        result.success(entitlements.map { it.toMap() })
+                        result.success(AppDNA.billing.restorePurchases())
                     } catch (e: Exception) {
                         // Restore error contract — `details.errorType`
                         // (`providerNotAvailable`, `networkError`, `serverError`, …).

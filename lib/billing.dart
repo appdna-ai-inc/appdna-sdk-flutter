@@ -300,12 +300,14 @@ class AppDNABilling {
 
   /// Restore previously purchased products.
   ///
-  /// Syncs with the App Store / Google Play and returns all active entitlements.
-  Future<List<Entitlement>> restorePurchases() async {
-    final result = await _channel.invokeMethod('restorePurchases');
-    return (result as List)
-        .map((e) => Entitlement.fromMap(Map<dynamic, dynamic>.from(e)))
-        .toList();
+  /// Returns the restored **product ids**, as the native SDKs and React Native
+  /// do. Under `billingProvider` `revenueCat` / `adapty` the restore runs
+  /// through your purchase controller and these are the ids its
+  /// `AppDNARestoreOutcome.restored` returned. An empty list means nothing was
+  /// restored. For the full entitlement state call [getEntitlements].
+  Future<List<String>> restorePurchases() async {
+    final result = await _channel.invokeMethod<List<dynamic>>('restorePurchases');
+    return (result ?? const []).map((e) => e.toString()).toList();
   }
 
   /// Get localized product information from the store.

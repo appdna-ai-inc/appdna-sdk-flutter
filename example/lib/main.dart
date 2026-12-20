@@ -613,7 +613,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _restore() async {
     try {
       final restored = await AppDNA.billing.restorePurchases();
-      _append('AppDNA-E2E onRestoreCompleted ${restored.map((e) => e.productId).join(',')}');
+      _append('AppDNA-E2E onRestoreCompleted ${restored.join(',')}');
     } on PlatformException catch (e) {
       // The native hosts' format, one token: `restoreFailed <errorType>`, from
       // `details['errorType']`, falling back to `unknown` (the exception code is not an error type).
