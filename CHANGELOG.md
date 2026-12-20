@@ -12,6 +12,10 @@
 
 - From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall).
 
+### Fixed
+
+- From the native SDKs: a bottom-sheet or centred-card paywall whose page background is set through `value` fills its sheet with that colour instead of a white band above the content; a gradient page uses its first stop. A background with `color` draws as before. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall#bottom-sheet-and-centred-card).
+
 ## 1.0.34
 
 ### Added
