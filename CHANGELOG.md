@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Added
+
+- From the native SDKs: an onboarding measurement picker can draw feet and inches as two columns (`parts` on a unit), follow another answer on the step for its unit (`field_config.unit_source`), and hide the value above it (`show_value: false`); an `input_toggle` with `field_config.label_off` draws a two-sided switch. Unset keeps today's look. No API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
+
 ## 1.0.34
 
 ### Added
