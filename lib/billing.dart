@@ -300,13 +300,29 @@ class AppDNABilling {
 
   /// Restore previously purchased products.
   ///
-  /// Returns the restored **product ids**, as the native SDKs and React Native
-  /// do. Under `billingProvider` `revenueCat` / `adapty` the restore runs
-  /// through your purchase controller and these are the ids its
-  /// `AppDNARestoreOutcome.restored` returned. An empty list means nothing was
-  /// restored. For the full entitlement state call [getEntitlements].
-  Future<List<String>> restorePurchases() async {
+  /// Syncs with the App Store / Google Play and returns all active
+  /// entitlements, including every product the restore brought back. Under
+  /// `billingProvider` `revenueCat` / `adapty` the restore runs through your
+  /// purchase controller, and each product its `AppDNARestoreOutcome.restored`
+  /// returned is in the list (`status` `active`; `expiresAt`, `isTrial` and
+  /// `offerType` are unknown to the SDK for those). For the restored product
+  /// ids alone, as the native SDKs return them, call
+  /// [restorePurchaseProductIds].
+  Future<List<Entitlement>> restorePurchases() async {
     final result = await _channel.invokeMethod('restorePurchases');
+    return ((result as List?) ?? const [])
+        .map((e) => Entitlement.fromMap(Map<dynamic, dynamic>.from(e as Map)))
+        .toList();
+  }
+
+  /// Restore previously purchased products and return the restored
+  /// **product ids**, exactly as the native iOS / Android SDKs and React
+  /// Native return them. Under `billingProvider` `revenueCat` / `adapty` these
+  /// are the ids your purchase controller's `AppDNARestoreOutcome.restored`
+  /// returned. An empty list means nothing was restored. Throws the same
+  /// `RESTORE_ERROR` as [restorePurchases].
+  Future<List<String>> restorePurchaseProductIds() async {
+    final result = await _channel.invokeMethod('restorePurchaseProductIds');
     return ((result as List?) ?? const []).map((e) => e.toString()).toList();
   }
 

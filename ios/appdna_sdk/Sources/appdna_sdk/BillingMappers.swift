@@ -80,6 +80,32 @@ extension TransactionInfo {
 }
 
 enum BillingMappers {
+    /// The Dart `restorePurchases()` answer: every entitlement in `current` (`getEntitlements()` after the
+    /// restore, the shape it always had), then one row for each id in `restored` that `current` does not
+    /// hold.
+    ///
+    /// Native `restorePurchases()` returns product ids only. Under a purchase controller the restore runs
+    /// through the host's provider and `getEntitlements()` does not see it, so those ids are the whole
+    /// answer. Their row is the one native builds for a product its bridge reports with no StoreKit
+    /// expiry (`localEntitlement`): `app_store`, `active`, no expiry, not a trial, no offer — native knows
+    /// nothing more about a product the provider restored.
+    static func restoredEntitlementMaps(restored: [String], current: [Entitlement]) -> [[String: Any?]] {
+        let held = Set(current.map { $0.productId })
+        var seen = Set<String>()
+        let extra: [[String: Any?]] = restored.compactMap { id in
+            guard !id.isEmpty, !held.contains(id), seen.insert(id).inserted else { return nil }
+            return [
+                "productId": id,
+                "store": "app_store",
+                "status": "active",
+                "expiresAt": nil,
+                "isTrial": false,
+                "offerType": nil,
+            ]
+        }
+        return current.map { $0.toFlutterMap() } + extra
+    }
+
     /// A user cancellation (the App Store sheet dismissed) maps to the Dart `{status: "cancelled"}`
     /// contract instead of a FlutterError. Decided by the TYPED error — the SDK's public
     /// `billingErrorType` (`BillingError.userCancelled`, the bridge's `StoreKit2Error.userCancelled`,

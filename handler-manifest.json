@@ -402,6 +402,11 @@
           "android": true
         },
         {
+          "method": "restorePurchaseProductIds",
+          "ios": true,
+          "android": true
+        },
+        {
           "method": "getProducts",
           "ios": true,
           "android": true

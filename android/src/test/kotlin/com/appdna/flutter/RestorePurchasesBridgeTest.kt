@@ -1,6 +1,7 @@
 package com.appdna.flutter
 
 import ai.appdna.sdk.AppDNA
+import ai.appdna.sdk.billing.Entitlement
 import android.os.Looper
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
@@ -16,21 +17,23 @@ import org.robolectric.annotation.Config
 import java.util.concurrent.CountDownLatch
 
 /**
- * What Dart's `AppDNA.billing.restorePurchases()` gets back under a purchase controller.
+ * What Dart's two restore calls get back from the billing channel under a purchase controller.
  *
  * Configured through the plugin's own "configure" with `billingProvider: revenueCat`, and with the plugin's own
  * [FlutterPurchaseController] answering the restore the way Dart's `AppDNARestoreOutcome.restored([...]).toMap()`
- * does, the billing channel's `restorePurchases` must succeed with the restored PRODUCT IDS, as native
- * `AppDNA.billing.restorePurchases()` returns them (and iOS, React Native and the IR's `stringArray`).
+ * does:
+ *  - `restorePurchases` (Dart `List<Entitlement>`) must answer an entitlement row for every restored product;
+ *  - `restorePurchaseProductIds` (Dart `List<String>`) must answer the restored product ids, as native
+ *    `AppDNA.billing.restorePurchases()` returns them.
  *
- * NEGATIVE CONTROL: put back the old handler body (call `restorePurchases()`, discard its ids, answer
- * `getEntitlements().map { it.toMap() }`) and this fails with `expected:<[premium_monthly]> but was:<[]>`: under a
- * provider the SDK's entitlements are read from Play, not from the provider, so they are empty here. That is the
- * `[]` measured on the emulator and the iOS simulator with RevenueCat's Test Store.
+ * NEGATIVE CONTROL: put back the old `restorePurchases` handler body (call `restorePurchases()`, discard its ids,
+ * answer `getEntitlements().map { it.toMap() }`) and the first test fails with `but was:<[]>`: under a provider
+ * the SDK's entitlements are read from Play, not from the provider, so they are empty here. That is the `[]`
+ * measured on the emulator and the iOS simulator with RevenueCat's Test Store.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
-class RestoreReturnsProductIdsBridgeTest {
+class RestorePurchasesBridgeTest {
 
     private val plugin = AppdnaPlugin()
 
@@ -43,8 +46,17 @@ class RestoreReturnsProductIdsBridgeTest {
         idle()
     }
 
+    private fun controllerRow(id: String) = mapOf(
+        "productId" to id,
+        "store" to "google_play",
+        "status" to "active",
+        "expiresAt" to null,
+        "isTrial" to false,
+        "offerType" to null,
+    )
+
     @Test
-    fun `restorePurchases under a purchase controller returns the restored product ids`() {
+    fun `restorePurchases under a purchase controller returns an entitlement for every restored product`() {
         configureWith("revenueCat")
         var dartCalls = 0
         AppDNA.billing.setPurchaseController(FlutterPurchaseController { method, _, _ ->
@@ -57,17 +69,48 @@ class RestoreReturnsProductIdsBridgeTest {
         val answer = billingSuccess(MethodCall("restorePurchases", null))
 
         assertEquals("the restore went through the Dart controller once", 1, dartCalls)
+        assertEquals(listOf(controllerRow("premium_monthly"), controllerRow("premium_annual")), answer)
+    }
+
+    @Test
+    fun `restorePurchaseProductIds under a purchase controller returns the restored product ids`() {
+        configureWith("revenueCat")
+        var dartCalls = 0
+        AppDNA.billing.setPurchaseController(FlutterPurchaseController { _, _, _ ->
+            dartCalls++
+            mapOf("type" to "restored", "productIds" to listOf("premium_monthly", "premium_annual"))
+        })
+
+        val answer = billingSuccess(MethodCall("restorePurchaseProductIds", null))
+
+        assertEquals(1, dartCalls)
         assertEquals(listOf("premium_monthly", "premium_annual"), answer)
     }
 
     @Test
-    fun `restorePurchases under a purchase controller that restored nothing returns an empty list`() {
+    fun `both restore calls under a purchase controller that restored nothing return an empty list`() {
         configureWith("revenueCat")
         AppDNA.billing.setPurchaseController(FlutterPurchaseController { _, _, _ ->
             mapOf("type" to "restored", "productIds" to emptyList<String>())
         })
 
-        assertEquals(emptyList<String>(), billingSuccess(MethodCall("restorePurchases", null)))
+        assertEquals(emptyList<Any>(), billingSuccess(MethodCall("restorePurchases", null)))
+        assertEquals(emptyList<Any>(), billingSuccess(MethodCall("restorePurchaseProductIds", null)))
+    }
+
+    @Test
+    fun `restoredEntitlementMaps keeps a held entitlement's real fields and adds each restored product once`() {
+        val held = Entitlement(
+            productId = "premium_annual", store = "google_play", status = "trialing",
+            expiresAt = "2027-12-20T00:00:00Z", isTrial = true, offerType = "free_trial",
+        )
+        val maps = restoredEntitlementMaps(
+            restored = listOf("premium_annual", "premium_monthly", "premium_monthly", ""),
+            current = listOf(held),
+        )
+        assertEquals(listOf(held.toMap(), controllerRow("premium_monthly")), maps)
+        assertEquals("trialing", maps[0]["status"])
+        assertEquals("2027-12-20T00:00:00Z", maps[0]["expiresAt"])
     }
 
     /** The plugin's own "configure", as Dart calls it, then wait for the SDK to be ready. */

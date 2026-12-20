@@ -905,17 +905,37 @@ public class AppdnaPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
         case "restorePurchases":
             Task {
                 do {
-                    // The restored PRODUCT IDS, exactly what native `restorePurchases()` returns (and
-                    // what Android, React Native and the IR's `stringArray` give). It used to
-                    // discard them and answer `getEntitlements()`, which under `revenueCat` / `adapty`
-                    // reads StoreKit, not the provider, so a purchase-controller restore came back `[]`.
+                    // Dart `restorePurchases()` -> `List<Entitlement>`: every current entitlement, plus a row
+                    // for each product native restored that `getEntitlements()` does not hold
+                    // (`BillingMappers.restoredEntitlementMaps`). It used to discard native's restored ids and
+                    // answer `getEntitlements()` alone, which under `revenueCat` / `adapty` reads StoreKit, not
+                    // the provider, so a purchase-controller restore came back `[]`.
+                    let restored = try await AppDNA.billing.restorePurchases()
+                    let current = await AppDNA.billing.getEntitlements()
+                    let maps = BillingMappers.restoredEntitlementMaps(restored: restored, current: current)
+                    DispatchQueue.main.async {
+                        result(maps)
+                    }
+                } catch {
+                    DispatchQueue.main.async {
+                        // Restore error contract — `details.errorType`, as on Android.
+                        result(FlutterError(code: "RESTORE_ERROR", message: error.localizedDescription,
+                                            details: BillingMappers.errorDetails(error)))
+                    }
+                }
+            }
+
+        case "restorePurchaseProductIds":
+            Task {
+                do {
+                    // Dart `restorePurchaseProductIds()` -> `List<String>`: the restored PRODUCT IDS, exactly
+                    // what native `restorePurchases()` returns (as Android and React Native do).
                     let restored = try await AppDNA.billing.restorePurchases()
                     DispatchQueue.main.async {
                         result(restored)
                     }
                 } catch {
                     DispatchQueue.main.async {
-                        // Restore error contract — `details.errorType`, as on Android.
                         result(FlutterError(code: "RESTORE_ERROR", message: error.localizedDescription,
                                             details: BillingMappers.errorDetails(error)))
                     }

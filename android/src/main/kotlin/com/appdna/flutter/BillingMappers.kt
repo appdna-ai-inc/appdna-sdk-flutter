@@ -22,6 +22,31 @@ internal fun Entitlement.toMap(): Map<String, Any?> = mapOf(
     "offerType" to offerType,
 )
 
+/**
+ * The Dart `restorePurchases()` answer: every entitlement in [current] (`getEntitlements()` after the
+ * restore, the shape it always had), then one row for each id in [restored] that [current] does not hold.
+ *
+ * Native `restorePurchases()` returns product ids only. Under a purchase controller the restore runs
+ * through the host's provider and `getEntitlements()` does not see it, so those ids are the whole answer.
+ * Their row is the one native itself builds for a controller restore (`NativeBillingManager`
+ * `restoreThroughController`): `google_play`, `active`, no expiry, not a trial, no offer — native knows
+ * nothing more about a product the provider restored.
+ */
+internal fun restoredEntitlementMaps(restored: List<String>, current: List<Entitlement>): List<Map<String, Any?>> {
+    val held = current.map { it.productId }.toSet()
+    val extra = restored.filter { it.isNotBlank() && it !in held }.distinct().map {
+        mapOf(
+            "productId" to it,
+            "store" to "google_play",
+            "status" to "active",
+            "expiresAt" to null,
+            "isTrial" to false,
+            "offerType" to null,
+        )
+    }
+    return current.map { it.toMap() } + extra
+}
+
 internal fun ProductInfo.toMap(): Map<String, Any?> = mapOf(
     "id" to id,
     "name" to name,

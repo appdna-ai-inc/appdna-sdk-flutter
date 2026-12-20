@@ -1306,17 +1306,31 @@ class AppdnaPlugin internal constructor(
                 }
             }
             "restorePurchases" -> {
-                // The restored PRODUCT IDS, exactly what native `restorePurchases()` returns (and what
-                // iOS, React Native and the IR's `stringArray` give). It used to discard them
-                // and answer `getEntitlements()`, which under `revenueCat` / `adapty` reads the store,
-                // not the provider, so a purchase-controller restore came back `[]` while the provider
-                // had restored the purchase.
+                // Dart `restorePurchases()` -> `List<Entitlement>`: every current entitlement, plus a row for
+                // each product native restored that `getEntitlements()` does not hold
+                // (`restoredEntitlementMaps`). It used to discard native's restored ids and answer
+                // `getEntitlements()` alone, which under `revenueCat` / `adapty` reads Play, not the
+                // provider, so a purchase-controller restore came back `[]` while the provider had
+                // restored the purchase.
+                scope.launch {
+                    try {
+                        val restored = AppDNA.billing.restorePurchases()
+                        val current = AppDNA.billing.getEntitlements()
+                        result.success(restoredEntitlementMaps(restored, current))
+                    } catch (e: Exception) {
+                        // Restore error contract — `details.errorType`
+                        // (`providerNotAvailable`, `networkError`, `serverError`, …).
+                        result.error("RESTORE_ERROR", e.message, purchaseErrorDetails(e))
+                    }
+                }
+            }
+            "restorePurchaseProductIds" -> {
+                // Dart `restorePurchaseProductIds()` -> `List<String>`: the restored PRODUCT IDS, exactly
+                // what native `restorePurchases()` returns (as iOS and React Native do).
                 scope.launch {
                     try {
                         result.success(AppDNA.billing.restorePurchases())
                     } catch (e: Exception) {
-                        // Restore error contract — `details.errorType`
-                        // (`providerNotAvailable`, `networkError`, `serverError`, …).
                         result.error("RESTORE_ERROR", e.message, purchaseErrorDetails(e))
                     }
                 }
