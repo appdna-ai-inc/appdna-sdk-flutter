@@ -8,6 +8,10 @@
 
 - `AppDNA.billing.restorePurchases()` under `revenueCat` / `adapty` with a purchase controller came back empty while your provider had restored the purchase: it read only the store's entitlements. It still returns `Future<List<Entitlement>>`, and now includes an entitlement for every product the restore brought back (`status: 'active'`; the SDK does not know `expiresAt`, `isTrial` or `offerType` for a product your provider restored, so they are `null` / `false`).
 
+### Fixed
+
+- From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall).
+
 ## 1.0.34
 
 ### Added
