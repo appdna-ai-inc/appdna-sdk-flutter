@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Fixed
+
+- From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall).
+
 ## 1.0.34
 
 ### Added
