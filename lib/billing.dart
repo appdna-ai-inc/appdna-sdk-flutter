@@ -306,8 +306,8 @@ class AppDNABilling {
   /// `AppDNARestoreOutcome.restored` returned. An empty list means nothing was
   /// restored. For the full entitlement state call [getEntitlements].
   Future<List<String>> restorePurchases() async {
-    final result = await _channel.invokeMethod<List<dynamic>>('restorePurchases');
-    return (result ?? const []).map((e) => e.toString()).toList();
+    final result = await _channel.invokeMethod('restorePurchases');
+    return ((result as List?) ?? const []).map((e) => e.toString()).toList();
   }
 
   /// Get localized product information from the store.
