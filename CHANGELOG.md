@@ -1,8 +1,10 @@
-## Unreleased
+## 1.0.35
 
 ### Added
 
 - `AppDNA.billing.restorePurchaseProductIds()` returns the restored **product ids** (`Future<List<String>>`), exactly as `restorePurchases()` does in the iOS, Android and React Native SDKs. Under `revenueCat` / `adapty` with a purchase controller these are the ids your controller's `AppDNARestoreOutcome.restored` returned. See [Billing](https://docs.appdna.ai/sdks/flutter/billing#restore-purchases).
+
+- From the native SDKs: an onboarding measurement picker can draw feet and inches as two columns (`parts` on a unit), follow another answer on the step for its unit (`field_config.unit_source`), and hide the value above it (`show_value: false`); an `input_toggle` with `field_config.label_off` draws a two-sided switch. Unset keeps today's look. No API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
 
 ### Fixed
 
@@ -10,23 +12,11 @@
 
 - `AppDNA.billing.restorePurchases()` under `revenueCat` / `adapty` with a purchase controller came back empty while your provider had restored the purchase: it read only the store's entitlements. It still returns `Future<List<Entitlement>>`, and now includes an entitlement for every product the restore brought back (`status: 'active'`; the SDK does not know `expiresAt`, `isTrial` or `offerType` for a product your provider restored, so they are `null` / `false`).
 
-### Fixed
-
 - From the native SDKs: on Android, the last card of a `carousel_cards` paywall row rests where every other card rests (a `name_row` card at the leading edge), as on iOS. It could be left cut off at the trailing edge. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall).
-
-### Fixed
 
 - From the native SDKs: a bottom-sheet or centred-card paywall whose page background is set through `value` fills its sheet with that colour instead of a white band above the content; a gradient page uses its first stop. A background with `color` draws as before. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall#bottom-sheet-and-centred-card).
 
-### Added
-
-- From the native SDKs: an onboarding measurement picker can draw feet and inches as two columns (`parts` on a unit), follow another answer on the step for its unit (`field_config.unit_source`), and hide the value above it (`show_value: false`); an `input_toggle` with `field_config.label_off` draws a two-sided switch. Unset keeps today's look. No API change. See [Onboarding](https://docs.appdna.ai/sdks/flutter/onboarding).
-
-### Fixed
-
 - From the iOS SDK: a server-driven screen, an onboarding step with nested blocks, a survey or an in-app message opened from a Debug build on a real iPhone no longer risks crashing with "Thread stack size exceeded". Release builds were never affected. No API change.
-
-### Fixed
 
 - From the native SDKs: in dark appearance, a dark CTA or onboarding button on the system page that is turned into a light button gets a readable label when no label colour is set (it was drawn white). Light appearance is unchanged. No API change. See [Paywalls](https://docs.appdna.ai/sdks/flutter/paywall).
 
