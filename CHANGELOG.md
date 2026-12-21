@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- From the native SDKs: on iOS, a carousel page that shows only for a given earlier answer is drawn on an onboarding flow published before `settings.placement_rules: 4`, as on Android, instead of coming out blank.
+
 - `AppDNA.billing.restorePurchases()` under `revenueCat` / `adapty` with a purchase controller came back empty while your provider had restored the purchase: it read only the store's entitlements. It still returns `Future<List<Entitlement>>`, and now includes an entitlement for every product the restore brought back (`status: 'active'`; the SDK does not know `expiresAt`, `isTrial` or `offerType` for a product your provider restored, so they are `null` / `false`).
 
 ### Fixed
